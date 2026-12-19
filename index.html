@@ -35,14 +35,14 @@
       background-image: var(--bg-gradient);
       color: var(--text-main);
       min-height: 100vh;
-      padding: 16px 14px 40px;
+      padding: 16px 14px 44px;
       line-height: 1.48;
     }
 
     /* Header */
     .header {
       text-align: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .brand-badge {
@@ -74,51 +74,177 @@
       margin-top: 4px;
     }
 
-    /* Yig'iladigan eSIM qo'llanmasi */
-    details.guide-box {
-      background: rgba(17, 27, 46, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 16px;
+    /* Qo'llanma ochish tugmasi (Tariflarga xalaqit bermaydi) */
+    .guide-trigger-btn {
+      width: 100%;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(99, 102, 241, 0.16));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #e0f2fe;
       padding: 12px 14px;
-      margin-bottom: 12px;
-      backdrop-filter: blur(10px);
-    }
-
-    details.guide-box summary {
-      font-size: 13px;
+      border-radius: 15px;
+      font-size: 13.5px;
       font-weight: 700;
-      color: #f1f5f9;
       cursor: pointer;
-      list-style: none;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      transition: all 0.2s ease;
     }
 
-    details.guide-box summary::-webkit-details-marker {
-      display: none;
+    .guide-trigger-btn:active {
+      transform: scale(0.985);
     }
 
-    details.guide-box summary::after {
-      content: "▼";
-      font-size: 11px;
-      color: #fbbf24;
+    .guide-trigger-btn span.arrow {
+      font-size: 12px;
+      color: #38bdf8;
       transition: transform 0.25s ease;
     }
 
-    details.guide-box[open] summary::after {
+    .guide-trigger-btn.open span.arrow {
       transform: rotate(180deg);
     }
 
-    .guide-content {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
-      font-size: 12px;
+    /* Yig'iladigan Qo'llanma Paneli */
+    .guide-drawer {
+      display: none;
+      background: rgba(13, 21, 38, 0.96);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .guide-drawer.open {
+      display: block;
+    }
+
+    .device-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .dev-btn {
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       color: #cbd5e1;
+      padding: 9px 8px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .dev-btn.active {
+      background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 3px 10px rgba(14, 165, 233, 0.3);
+    }
+
+    .dev-panel {
+      display: none;
+      font-size: 12.5px;
+      color: #e2e8f0;
+    }
+
+    .dev-panel.active {
+      display: block;
+    }
+
+    .dev-panel h3 {
+      font-size: 14px;
+      color: #fcd34d;
+      margin-bottom: 8px;
+    }
+
+    .step-list {
+      list-style: none;
       display: flex;
       flex-direction: column;
       gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .step-list li {
+      background: rgba(255, 255, 255, 0.04);
+      padding: 8px 10px;
+      border-radius: 10px;
+      border-left: 3px solid #38bdf8;
+    }
+
+    /* Telefon menyusi vizual rasmi (Mockup) */
+    .phone-mockup {
+      background: #090e1a;
+      border: 1.5px solid #334155;
+      border-radius: 16px;
+      padding: 12px;
+      margin-top: 8px;
+    }
+
+    .mockup-bar {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: #64748b;
+      margin-bottom: 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .mockup-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(30, 41, 59, 0.7);
+      padding: 8px 10px;
+      border-radius: 9px;
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+
+    .mockup-row.highlight-step {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+      font-weight: 700;
+    }
+
+    .mockup-toggle {
+      width: 32px;
+      height: 18px;
+      background: #10b981;
+      border-radius: 20px;
+      position: relative;
+    }
+
+    .mockup-toggle::after {
+      content: "";
+      width: 14px;
+      height: 14px;
+      background: #fff;
+      border-radius: 50%;
+      position: absolute;
+      top: 2px;
+      right: 2px;
+    }
+
+    .model-box {
+      background: rgba(255, 255, 255, 0.04);
+      padding: 9px 11px;
+      border-radius: 10px;
+      margin-bottom: 7px;
+    }
+
+    .model-box b {
+      color: #38bdf8;
+      display: block;
+      margin-bottom: 2px;
     }
 
     /* Info Box */
@@ -221,7 +347,6 @@
       flex-direction: column;
       gap: 12px;
       backdrop-filter: blur(12px);
-      transition: transform 0.15s ease, border-color 0.2s ease;
     }
 
     .plan-card.highlight {
@@ -248,14 +373,12 @@
       padding: 5px 12px;
       border-radius: 10px;
       letter-spacing: 0.2px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
     }
 
     .price-tag {
       font-size: 19px;
       font-weight: 800;
       color: #34d399;
-      letter-spacing: -0.3px;
     }
 
     .card-middle {
@@ -309,12 +432,10 @@
       cursor: pointer;
       white-space: nowrap;
       box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
-      transition: transform 0.12s ease, opacity 0.15s ease;
     }
 
     .order-btn:active {
       transform: scale(0.96);
-      opacity: 0.9;
     }
 
     .footer {
@@ -334,24 +455,104 @@
 <body>
 
   <div class="header">
-    <div class="brand-badge">⚡ 5 daqiqada faollashadi</div>
+    <div class="brand-badge">⚡ 1 daqiqada faollashadi</div>
     <h1>🌍 Tezkor eSIM Tariflari</h1>
-    <p>Chet elda qulay, tezkor va arzon internet</p>
+    <p>Chet elda roumingsiz qulay, tezkor va arzon internet</p>
   </div>
 
-  <!-- Kengaytirilgan eSIM qo'llanmasi -->
-  <details class="guide-box" open>
-    <summary>💡 eSIM o‘zi nima va qanday ishlaydi?</summary>
-    <div class="guide-content">
-      <p><b>eSIM</b> — telefoningiz ichidagi elektron SIM-karta. Chet elga borganda pasport bilan navbat kutib plastik karta sotib olish yoki o‘z asosiy raqamingizni chiqarish shart emas.</p>
-      <p>✅ <b>Asosiy raqamingiz o‘chmaydi:</b> SMS-kodlar, bank xabarlari va Telegram o‘z raqamingizda ishlayveradi, internet esa eSIM orqali arzon narxda ishlaydi.</p>
-      <p>1️⃣ Mos tarifni tanlab <b>«Buyurtma»</b> tugmasini bosing.<br>
-         2️⃣ Sizga maxsus <b>QR-kod</b> va o‘rnatish yo‘riqnomasi yuboriladi.<br>
-         3️⃣ Telefon sozlamalaridan (<i>Sozlamalar → Uyali aloqa → eSIM qo‘shish</i>) skaner qilasiz — internet darhol tayyor!</p>
-    </div>
-  </details>
+  <!-- Tariflarga xalaqit bermaydigan ixcham qo'llanma tugmasi -->
+  <button class="guide-trigger-btn" id="guideToggleBtn" onclick="toggleGuide()">
+    <span>📲 Mos telefonlar va eSIM ulash (iPhone / Android / Redmi)</span>
+    <span class="arrow">▼</span>
+  </button>
 
-  <!-- Kengaytirilgan muhim eslatma -->
+  <!-- Yig'iladigan Qo'llanma Bo'limi -->
+  <div class="guide-drawer" id="guideDrawer">
+    <div class="device-tabs">
+      <button class="dev-btn active" onclick="switchDevice('models', this)">📱 Mos telefonlar</button>
+      <button class="dev-btn" onclick="switchDevice('iphone', this)">🍏 iPhone ulash</button>
+      <button class="dev-btn" onclick="switchDevice('android', this)">🤖 Android / Samsung</button>
+      <button class="dev-btn" onclick="switchDevice('redmi', this)">🟠 Redmi / Xiaomi</button>
+    </div>
+
+    <!-- 1. Mos telefonlar -->
+    <div class="dev-panel active" id="panel-models">
+      <h3>🔍 Telefoningizda eSIM bormi? (10 soniyada tekshirish)</h3>
+      <div class="step-list">
+        <li>Qo‘ng‘iroq qilish joyiga <b>*#06#</b> tering. Ekranda <b>EID</b> (32 xonali raqam) chiqsa — telefoningizda eSIM 100% ishlaydi!</li>
+      </div>
+      <div class="model-box">
+        <b>🍏 Apple iPhone:</b>
+        iPhone XR, XS, 11, 12, 13, 14, 15, 16 va undan yangi barcha modellar (Xitoy/GonKong 2 ta fizik SIM-kartali versiyalaridan tashqari).
+      </div>
+      <div class="model-box">
+        <b>🌌 Samsung Galaxy:</b>
+        S20, S21, S22, S23, S24, S25 seriyalari, Note 20, Z Flip va Z Fold (barcha avlodlari), A54, A55, A35 (Yevropa/global versiyalari).
+      </div>
+      <div class="model-box">
+        <b>🟠 Xiaomi / Redmi / Poco:</b>
+        Redmi Note 11 Pro 5G, Note 12 Pro+, Note 13 Pro / Pro+, Note 14 Pro / Pro+, Xiaomi 12T Pro, 13, 13T, 14, 14T, 15 seriyalari.
+      </div>
+      <div class="model-box">
+        <b>🔵 Google Pixel va boshqalar:</b>
+        Pixel 4 dan Pixel 9 gacha barcha modellar, Honor Magic 4/5/6/7 Pro, Huawei P40 / Mate 40 Pro.
+      </div>
+    </div>
+
+    <!-- 2. iPhone qo'llanma + vizual rasm -->
+    <div class="dev-panel" id="panel-iphone">
+      <h3>🍏 iPhone'ga eSIM ulash (4 qadam):</h3>
+      <ul class="step-list">
+        <li><b>1-qadam:</b> Telefoningizni Wi-Fi ga ulang va <b>Sozlamalar (Settings)</b> ga kiring.</li>
+        <li><b>2-qadam:</b> <b>Uyali aloqa (Cellular / Mobile Service)</b> $\rightarrow$ <b>eSIM qo‘shish (Add eSIM)</b> tugmasini bosing.</li>
+        <li><b>3-qadam:</b> <b>QR-koddan foydalanish (Use QR Code)</b> ni tanlab, biz yuborgan QR-kodni kamerada skaner qiling (yoki galereyadan tanlang).</li>
+        <li><b>4-qadam:</b> Safar mamlakatiga yetib borgach, yangi eSIM ichiga kirib <b>Data Roaming</b> tugmasini yoqib qo‘ying!</li>
+      </ul>
+      <div class="phone-mockup">
+        <div class="mockup-bar"><span>iOS Sozlamalar ko‘rinishi</span><span>📶 Wi-Fi</span></div>
+        <div class="mockup-row"><span>1. Settings $\rightarrow$ Cellular (Uyali aloqa)</span><span>›</span></div>
+        <div class="mockup-row highlight-step"><span>2. ➕ Add eSIM $\rightarrow$ Use QR Code</span><span>📷</span></div>
+        <div class="mockup-row highlight-step"><span>3. Data Roaming (Rouming ma'lumotlari)</span><div class="mockup-toggle"></div></div>
+      </div>
+    </div>
+
+    <!-- 3. Android / Samsung qo'llanma + vizual rasm -->
+    <div class="dev-panel" id="panel-android">
+      <h3>🤖 Samsung / Android'ga eSIM ulash:</h3>
+      <ul class="step-list">
+        <li><b>1-qadam:</b> Wi-Fi ga ulaning va <b>Sozlamalar (Settings)</b> $\rightarrow$ <b>Ulanishlar (Connections)</b> bo‘limiga kiring.</li>
+        <li><b>2-qadam:</b> <b>SIM-karta menejeri (SIM Manager)</b> $\rightarrow$ <b>eSIM qo‘shish (Add eSIM)</b> ni bosing.</li>
+        <li><b>3-qadam:</b> <b>QR-kodni skanerlash</b> orqali kodni o‘qiting va <b>Qo‘shish (Add)</b> tugmasini bosing.</li>
+        <li><b>4-qadam:</b> Mobil internetni (Mobile Data) yangi eSIM'ga o‘tkazing va <b>Data Roaming</b> ni yoqing.</li>
+      </ul>
+      <div class="phone-mockup">
+        <div class="mockup-bar"><span>Android / Samsung menyusi</span><span>⚙️ Settings</span></div>
+        <div class="mockup-row"><span>1. Connections $\rightarrow$ SIM Manager</span><span>›</span></div>
+        <div class="mockup-row highlight-step"><span>2. ➕ Add eSIM $\rightarrow$ Scan QR code</span><span>📷</span></div>
+        <div class="mockup-row highlight-step"><span>3. Mobile Networks $\rightarrow$ Data Roaming</span><div class="mockup-toggle"></div></div>
+      </div>
+    </div>
+
+    <!-- 4. Redmi / Xiaomi qo'llanma + vizual rasm -->
+    <div class="dev-panel" id="panel-redmi">
+      <h3>🟠 Redmi / Xiaomi'ga eSIM ulash:</h3>
+      <ul class="step-list">
+        <li><b>1-qadam:</b> Wi-Fi ga ulaning va <b>Sozlamalar (Settings)</b> $\rightarrow$ <b>Mobil tarmoqlar (Mobile networks)</b> ga kiring.</li>
+        <li><b>2-qadam:</b> Pastga tushib <b>eSIM dan foydalanish (Use eSIM)</b> tugmasini yoqing (ekran biroz yangilanadi).</li>
+        <li><b>3-qadam:</b> <b>eSIM boshqaruvi (Manage eSIM)</b> $\rightarrow$ <b>eSIM qo‘shish (Add eSIM)</b> ni bosing va QR-kodni skaner qiling.</li>
+        <li><b>4-qadam:</b> Internet uchun shu eSIM'ni tanlang va <b>Data Roaming (Ma'lumotlar roumingi)</b> ni yoqing.</li>
+      </ul>
+      <div class="phone-mockup">
+        <div class="mockup-bar"><span>MIUI / HyperOS (Redmi)</span><span>🟠 Xiaomi</span></div>
+        <div class="mockup-row"><span>1. Settings $\rightarrow$ Mobile networks</span><span>›</span></div>
+        <div class="mockup-row highlight-step"><span>2. Use eSIM (eSIM'ni yoqish)</span><div class="mockup-toggle"></div></div>
+        <div class="mockup-row highlight-step"><span>3. Manage eSIM $\rightarrow$ ➕ Add eSIM</span><span>📷</span></div>
+        <div class="mockup-row highlight-step"><span>4. Data Roaming (Rouming)</span><div class="mockup-toggle"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Muhim eslatma -->
   <div class="info-card">
     <div class="info-title">📌 Tariflar bo‘yicha muhim eslatma:</div>
     <ul class="info-list">
@@ -382,6 +583,20 @@
     }
 
     const ADMIN_USERNAME = "esim_Sa";
+
+    function toggleGuide() {
+      const btn = document.getElementById('guideToggleBtn');
+      const drawer = document.getElementById('guideDrawer');
+      btn.classList.toggle('open');
+      drawer.classList.toggle('open');
+    }
+
+    function switchDevice(devKey, btn) {
+      document.querySelectorAll('.dev-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.dev-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('panel-' + devKey).classList.add('active');
+    }
 
     const plansData = {
       sa: [
