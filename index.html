@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>eSIM Tariflar — @esim_Sa</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        :root {
+            --bg: #0b0f19;
+            --card-bg: #131a2a;
+            --card-border: #1e293b;
+            --primary: #38bdf8;
+            --primary-glow: rgba(56, 189, 248, 0.25);
+            --accent: #10b981;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --warning-bg: rgba(245, 158, 11, 0.1);
+            --warning-border: rgba(245, 158, 11, 0.35);
+            --warning-text: #fbbf24;
+            --info-bg: rgba(56, 189, 248, 0.08);
+            --info-border: rgba(56, 189, 248, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            padding: 16px 14px 40px;
+            line-height: 1.5;
+        }
+
+        /* Sarlavha */
+        .header {
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .header h1 {
+            font-size: 22px;
+            font-weight: 800;
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header p {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* eSIM nima? bloki */
+        .esim-about {
+            background: var(--info-bg);
+            border: 1px solid var(--info-border);
+            border-radius: 14px;
+            padding: 13px 14px;
+            margin-bottom: 12px;
+            font-size: 12.5px;
+            color: #e2e8f0;
+        }
+
+        .esim-about-title {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 13.5px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .esim-steps {
+            margin-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            color: #cbd5e1;
+        }
+
+        /* Muhim izohlar bloki */
+        .info-box {
+            background: var(--warning-bg);
+            border: 1px solid var(--warning-border);
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-bottom: 18px;
+            font-size: 12.5px;
+            color: #e2e8f0;
+        }
+
+        .info-title {
+            color: var(--warning-text);
+            font-weight: 700;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+        }
+
+        .info-box ul {
+            padding-left: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .info-box li strong {
+            color: #fff;
+        }
+
+        /* Davlat tanlash tugmalari */
+        .tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            background: #0f1523;
+            padding: 6px;
+            border-radius: 14px;
+            border: 1px solid var(--card-border);
+            margin-bottom: 18px;
+            position: sticky;
+            top: 8px;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 11px 10px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #0284c7, #2563eb);
+            color: #fff;
+            box-shadow: 0 4px 15px var(--primary-glow);
+        }
+
+        /* Tarif kartochkalari */
+        .plans-container {
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .plans-container.active {
+            display: flex;
+        }
+
+        .plan-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 14px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            transition: transform 0.15s ease, border-color 0.2s ease;
+        }
+
+        .plan-card:active {
+            transform: scale(0.985);
+            border-color: var(--primary);
+        }
+
+        .plan-card.highlight {
+            border-color: rgba(56, 189, 248, 0.45);
+            background: linear-gradient(145deg, #131a2a 0%, #162238 100%);
+        }
+
+        .plan-left {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .plan-days {
+            display: inline-block;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--primary);
+            background: rgba(56, 189, 248, 0.12);
+            padding: 2px 8px;
+            border-radius: 6px;
+            width: fit-content;
+        }
+
+        .plan-data {
+            font-size: 16px;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .plan-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .plan-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+            min-width: 105px;
+        }
+
+        .plan-price {
+            font-size: 17px;
+            font-weight: 800;
+            color: #34d399;
+        }
+
+        .order-btn {
+            background: linear-gradient(135deg, #38bdf8, #3b82f6);
+            color: #fff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(59, 130, 246, 0.3);
+            white-space: nowrap;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 26px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>🌍 Sayohat eSIM Tariflari</h1>
+        <p>Chet elda roumingsiz arzon va tezkor internet</p>
+    </div>
+
+    <!-- 1. eSIM NIMA EKANLIGI HAQIDA TAVSIF -->
+    <div class="esim-about">
+        <div class="esim-about-title">💡 eSIM o‘zi nima va qanday ishlaydi?</div>
+        <p><strong>eSIM</strong> — bu telefoningiz ichiga o‘rnatilgan elektron SIM-karta. Oddiy plastik SIM-karta sotib olish, navbat kutish yoki o‘z raqamingizni telefondan chiqarish shart emas.</p>
+        <div class="esim-steps">
+            <span>✅ <strong>1-qadam:</strong> O‘zingizga mos tarifni tanlab buyurtma berasiz.</span>
+            <span>✅ <strong>2-qadam:</strong> Sizga maxsus <strong>QR-kod</strong> yuboriladi.</span>
+            <span>✅ <strong>3-qadam:</strong> Telefon sozlamalaridan QR-kodni skaner qilasiz va internet 1 daqiqada ishga tushadi!</span>
+        </div>
+    </div>
+
+    <!-- 2. KUNLIK LIMIT VA TEZLIK HAQIDA IZOH -->
+    <div class="info-box">
+        <div class="info-title">📌 Tariflar bo‘yicha muhim izoh:</div>
+        <ul>
+            <li><strong>Kunlik limit (1 GB, 1.5 GB, 2 GB, 3 GB, 5 GB, 100 GB):</strong> Bu bir kunda ishlatishingiz mumkin bo‘lgan maksimal trafik. Belgilangan limitdan ortiq ishlatib bo‘lmaydi va <strong>ortib qolgan megabaytlar keyingi kunga o‘tmaydi</strong> (har 24 soatda yangilanadi).</li>
+            <li><strong>100 GB (10 Mbit/s) tariflari:</strong> Tezligi 10 Mbit/s gacha cheklangan, lekin Telegram, Instagram, YouTube, xarita va qo‘ng‘iroqlar uchun o‘rtacha bemalol ishlatishga juda qulay va arziydigan tarif.</li>
+        </ul>
+    </div>
+
+    <!-- 3. DAVLAT TANLASH -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('saudi', this)">🇸🇦 Saudiya (SAR)</button>
+        <button class="tab-btn" onclick="switchTab('turkey', this)">🇹🇷 Turkiya (TRY)</button>
+    </div>
+
+    <!-- TARIFLAR RO'YXATI SHU YERGA CHIQADI -->
+    <div id="saudi" class="plans-container active"></div>
+    <div id="turkey" class="plans-container"></div>
+
+    <div class="footer">
+        Admin va buyurtmalar uchun: <a href="https://t.me/esim_Sa" target="_blank">@esim_Sa</a>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+
+        // LICHKA USERNAME (Shu yerdan o'zgartirish mumkin)
+        const USERNAME = "esim_Sa";
+
+        // ==========================================
+        // TARIFLAR RO'YXATI (Narxlarni shu yerdan o'zgartirasiz)
+        // ==========================================
+        const plansData = {
+            // SAUDIYA TARIFLARI
+            saudi: [
+                { days: "1 kunlik", main: "500 MB", sub: "Bir martalik paket", price: "1,5 SAR" },
+                { days: "1 kunlik", main: "3 GB", sub: "Bir martalik paket", price: "9 SAR" },
+                { days: "1 kunlik", main: "100 GB", sub: "Tezlik: 10 Mbit/s (o‘rtacha ishlatishga zo‘r)", price: "18 SAR", highlight: true },
+                { days: "3 kunlik", main: "1 GB / kunlik", sub: "Jami: 3 GB (kunlik limit)", price: "12 SAR" },
+                { days: "3 kunlik", main: "1.5 GB / kunlik", sub: "Jami: 4,5 GB (kunlik limit)", price: "14 SAR" },
+                { days: "5 kunlik", main: "1.5 GB / kunlik", sub: "Jami: 7,5 GB (kunlik limit)", price: "21 SAR" },
+                { days: "5 kunlik", main: "2 GB / kunlik", sub: "Jami: 10 GB (kunlik limit)", price: "30 SAR" },
+                { days: "7 kunlik", main: "1.5 GB / kunlik", sub: "Jami: 10,5 GB (kunlik limit)", price: "27 SAR" },
+                { days: "7 kunlik", main: "2 GB / kunlik", sub: "Jami: 14 GB (kunlik limit)", price: "41 SAR" },
+                { days: "10 kunlik", main: "1.5 GB / kunlik", sub: "Jami: 15 GB (kunlik limit)", price: "34 SAR" },
+                { days: "15 kunlik", main: "1.5 GB / kunlik", sub: "Jami: 22,5 GB (kunlik limit)", price: "45 SAR" },
+                { days: "30 kunlik", main: "1.5 GB / kunlik", sub: "Jami: 45 GB (kunlik limit)", price: "72 SAR", highlight: true }
+            ],
+
+            // TURKIYA TARIFLARI
+            turkey: [
+                { days: "1 kunlik", main: "500 MB", sub: "Bir martalik paket", price: "15 TRY" },
+                { days: "1 kunlik", main: "3 GB", sub: "Bir martalik paket", price: "50 TRY" },
+                { days: "1 kunlik", main: "100 GB", sub: "Tezlik: 10 Mbit/s (o‘rtacha ishlatishga zo‘r)", price: "70 TRY", highlight: true },
+                { days: "3 kunlik", main: "3 GB / kunlik", sub: "Jami: 9 GB (kunlik limit)", price: "90 TRY" },
+                { days: "3 kunlik", main: "5 GB / kunlik", sub: "Jami: 15 GB (kunlik limit)", price: "150 TRY" },
+                { days: "3 kunlik", main: "100 GB / kunlik", sub: "Jami: 300 GB • Tezlik: 10 Mbit/s", price: "170 TRY", highlight: true },
+                { days: "5 kunlik", main: "3 GB / kunlik", sub: "Jami: 15 GB (kunlik limit)", price: "140 TRY" },
+                { days: "5 kunlik", main: "100 GB / kunlik", sub: "Jami: 500 GB • Tezlik: 10 Mbit/s", price: "250 TRY", highlight: true },
+                { days: "7 kunlik", main: "1 GB / kunlik", sub: "Jami: 7 GB (kunlik limit)", price: "90 TRY" },
+                { days: "7 kunlik", main: "3 GB / kunlik", sub: "Jami: 21 GB (kunlik limit)", price: "190 TRY" },
+                { days: "7 kunlik", main: "100 GB / kunlik", sub: "Jami: 700 GB • Tezlik: 10 Mbit/s", price: "330 TRY", highlight: true },
+                { days: "14 kunlik", main: "1 GB / kunlik", sub: "Jami: 14 GB (kunlik limit)", price: "150 TRY" },
+                { days: "14 kunlik", main: "2 GB / kunlik", sub: "Jami: 28 GB (kunlik limit)", price: "240 TRY" },
+                { days: "15 kunlik", main: "3 GB / kunlik", sub: "Jami: 45 GB (kunlik limit)", price: "380 TRY" },
+                { days: "30 kunlik", main: "1 GB / kunlik", sub: "Jami: 30 GB (kunlik limit)", price: "270 TRY" },
+                { days: "30 kunlik", main: "2 GB / kunlik", sub: "Jami: 60 GB (kunlik limit)", price: "430 TRY" },
+                { days: "30 kunlik", main: "Jami 30 GB", sub: "Kunlik cheklovsiz (umumiy paket)", price: "290 TRY", highlight: true },
+                { days: "30 kunlik", main: "Jami 50 GB", sub: "Kunlik cheklovsiz (umumiy paket)", price: "520 TRY", highlight: true }
+            ]
+        };
+
+        // Kartochkalarni ekranga chiqarish funksiyasi
+        function renderPlans(countryKey, countryName) {
+            const container = document.getElementById(countryKey);
+            container.innerHTML = "";
+
+            plansData[countryKey].forEach(plan => {
+                const msg = `Assalomu alaykum! Men ${countryName} uchun "${plan.days} — ${plan.main} (${plan.price})" eSIM tarifini olmoqchiman.`;
+                const link = `https://t.me/${USERNAME}?text=${encodeURIComponent(msg)}`;
+
+                const card = document.createElement("div");
+                card.className = `plan-card ${plan.highlight ? "highlight" : ""}`;
+                card.innerHTML = `
+                    <div class="plan-left">
+                        <span class="plan-days">${plan.days}</span>
+                        <div class="plan-data">${plan.main}</div>
+                        <div class="plan-sub">${plan.sub}</div>
+                    </div>
+                    <div class="plan-right">
+                        <div class="plan-price">${plan.price}</div>
+                        <a href="${link}" target="_blank" class="order-btn">Buyurtma berish</a>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Davlatlar orasida o'tish
+        function switchTab(country, btn) {
+            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+
+            document.querySelectorAll(".plans-container").forEach(c => c.classList.remove("active"));
+            document.getElementById(country).classList.add("active");
+        }
+
+        renderPlans("saudi", "Saudiya Arabistoni");
+        renderPlans("turkey", "Turkiya");
+    </script>
+</body>
+</html>
