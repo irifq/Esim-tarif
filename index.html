@@ -1,463 +1,472 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>eSIM Tariflar — @esim_Sa</title>
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <style>
-        :root {
-            --bg: #060911;
-            --card-bg: rgba(16, 23, 38, 0.88);
-            --card-border: rgba(255, 255, 255, 0.08);
-            --gold: #f59e0b;
-            --gold-light: #fcd34d;
-            --emerald: #10b981;
-            --emerald-light: #34d399;
-            --cyan: #06b6d4;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>eSIM Tariflar — @esim_Sa</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg-primary: #070d17;
+      --bg-gradient: radial-gradient(circle at top right, #11243e 0%, #070d17 55%);
+      --card-bg: rgba(17, 27, 46, 0.85);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --accent: #f59e0b;
+      --accent-glow: rgba(245, 158, 11, 0.25);
+      --emerald: #10b981;
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(16, 185, 129, 0.35);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --badge-bg: linear-gradient(135deg, #1e293b, #0f172a);
+      --badge-border: rgba(245, 158, 11, 0.45);
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-        body {
-            background-color: var(--bg);
-            background-image: 
-                radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.14), transparent 38%),
-                radial-gradient(circle at 88% 25%, rgba(245, 158, 11, 0.12), transparent 42%),
-                radial-gradient(circle at 50% 90%, rgba(6, 182, 212, 0.08), transparent 45%);
-            color: var(--text-main);
-            padding: 16px 14px 44px;
-            line-height: 1.5;
-            min-height: 100vh;
-        }
+    body {
+      background: var(--bg-primary);
+      background-image: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 16px 14px 40px;
+      line-height: 1.48;
+    }
 
-        /* Sarlavha */
-        .header {
-            text-align: center;
-            margin-bottom: 16px;
-        }
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
 
-        .brand-badge {
-            display: inline-block;
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: 0.8px;
-            text-transform: uppercase;
-            color: var(--emerald-light);
-            background: rgba(16, 185, 129, 0.12);
-            border: 1px solid rgba(16, 185, 129, 0.3);
-            padding: 4px 12px;
-            border-radius: 20px;
-            margin-bottom: 8px;
-        }
+    .brand-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
 
-        .header h1 {
-            font-size: 24px;
-            font-weight: 800;
-            letter-spacing: -0.3px;
-            background: linear-gradient(135deg, #ffffff 20%, #fde68a 60%, #6ee7b7 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+    .header h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      background: linear-gradient(90deg, #ffffff, #fcd34d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
 
-        .header p {
-            font-size: 13px;
-            color: var(--text-muted);
-            margin-top: 4px;
-        }
+    .header p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
 
-        /* Yig'iladigan qo'llanma (Accordion) */
-        details.guide-box {
-            background: rgba(23, 32, 52, 0.55);
-            border: 1px solid rgba(16, 185, 129, 0.22);
-            border-radius: 16px;
-            padding: 13px 14px;
-            margin-bottom: 12px;
-            backdrop-filter: blur(12px);
-        }
+    /* Yig'iladigan eSIM qo'llanmasi */
+    details.guide-box {
+      background: rgba(17, 27, 46, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      backdrop-filter: blur(10px);
+    }
 
-        details.guide-box summary {
-            font-size: 13.5px;
-            font-weight: 700;
-            color: #f1f5f9;
-            cursor: pointer;
-            list-style: none;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+    details.guide-box summary {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f1f5f9;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
 
-        details.guide-box summary::-webkit-details-marker {
-            display: none;
-        }
+    details.guide-box summary::-webkit-details-marker {
+      display: none;
+    }
 
-        details.guide-box summary::after {
-            content: "▼";
-            font-size: 11px;
-            color: var(--emerald-light);
-            transition: transform 0.25s ease;
-        }
+    details.guide-box summary::after {
+      content: "▼";
+      font-size: 11px;
+      color: #fbbf24;
+      transition: transform 0.25s ease;
+    }
 
-        details.guide-box[open] summary::after {
-            transform: rotate(180deg);
-        }
+    details.guide-box[open] summary::after {
+      transform: rotate(180deg);
+    }
 
-        .guide-content {
-            margin-top: 10px;
-            padding-top: 10px;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-            font-size: 12.5px;
-            color: #cbd5e1;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
+    .guide-content {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 12px;
+      color: #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
 
-        /* Muhim eslatma kartochkasi */
-        .notice-card {
-            background: linear-gradient(135deg, rgba(245, 158, 11, 0.13), rgba(217, 119, 6, 0.05));
-            border: 1px solid rgba(251, 191, 36, 0.32);
-            border-radius: 16px;
-            padding: 14px;
-            margin-bottom: 18px;
-            font-size: 12.5px;
-            color: #e2e8f0;
-        }
+    /* Info Box */
+    .info-card {
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin-bottom: 16px;
+      backdrop-filter: blur(10px);
+    }
 
-        .notice-title {
-            color: var(--gold-light);
-            font-weight: 800;
-            font-size: 13.5px;
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
+    .info-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fbbf24;
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
 
-        .notice-card ul {
-            padding-left: 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-        }
+    .info-list {
+      list-style: none;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #cbd5e1;
+    }
 
-        /* Davlat tanlash tugmalari */
-        .tabs {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            background: rgba(13, 19, 33, 0.9);
-            padding: 6px;
-            border-radius: 16px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            margin-bottom: 18px;
-            position: sticky;
-            top: 8px;
-            z-index: 20;
-            backdrop-filter: blur(16px);
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6);
-        }
+    .info-list li {
+      position: relative;
+      padding-left: 13px;
+      margin-bottom: 6px;
+    }
 
-        .tab-btn {
-            background: transparent;
-            border: none;
-            color: var(--text-muted);
-            padding: 11px 10px;
-            border-radius: 12px;
-            font-size: 14px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-        }
+    .info-list li:last-child {
+      margin-bottom: 0;
+    }
 
-        .tab-btn.active {
-            background: linear-gradient(135deg, #10b981, #059669);
-            color: #ffffff;
-            box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35);
-        }
+    .info-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #fbbf24;
+      font-weight: bold;
+    }
 
-        /* Tariflar ro'yxati */
-        .plans-container {
-            display: none;
-            flex-direction: column;
-            gap: 12px;
-        }
+    /* Country Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.92);
+      padding: 6px;
+      border-radius: 16px;
+      border: 1px solid var(--card-border);
+      margin-bottom: 16px;
+      position: sticky;
+      top: 8px;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.55);
+    }
 
-        .plans-container.active {
-            display: flex;
-        }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 11px 10px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
 
-        .plan-card {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 18px;
-            padding: 15px 16px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            backdrop-filter: blur(10px);
-            transition: transform 0.15s ease, border-color 0.2s ease;
-            position: relative;
-            overflow: hidden;
-        }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #070d17;
+      box-shadow: 0 4px 16px var(--accent-glow);
+    }
 
-        .plan-card:active {
-            transform: scale(0.985);
-        }
+    /* Plan Cards */
+    .plans-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
 
-        .plan-card.popular {
-            border-color: rgba(245, 158, 11, 0.45);
-            background: linear-gradient(145deg, rgba(16, 23, 38, 0.96), rgba(245, 158, 11, 0.09));
-            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.1);
-        }
+    .plan-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      backdrop-filter: blur(12px);
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
 
-        .plan-left {
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-        }
+    .plan-card.highlight {
+      border-color: rgba(245, 158, 11, 0.45);
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.09), rgba(17, 27, 46, 0.92));
+    }
 
-        /* YANADA CHIROYLI VA ANIQ MUDDAT TUGMASI */
-        .plan-days {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            font-size: 12px;
-            font-weight: 800;
-            color: var(--gold-light);
-            background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(217, 119, 6, 0.12));
-            border: 1px solid rgba(251, 191, 36, 0.4);
-            padding: 4px 11px;
-            border-radius: 10px;
-            width: fit-content;
-            letter-spacing: 0.2px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-        }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
 
-        /* JAMI HAJM - ASOSIY KATTA YOZUV */
-        .plan-total {
-            font-size: 20px;
-            font-weight: 800;
-            color: #ffffff;
-            letter-spacing: -0.2px;
-        }
+    .duration-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--badge-bg);
+      border: 1px solid var(--badge-border);
+      color: #fcd34d;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 10px;
+      letter-spacing: 0.2px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
 
-        /* KUNLIK LIMIT - PASTIDA KO'RINARLI BELGI */
-        .limit-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            font-size: 12px;
-            font-weight: 700;
-            color: #67e8f9;
-            background: rgba(6, 182, 212, 0.13);
-            border: 1px solid rgba(6, 182, 212, 0.3);
-            padding: 4px 10px;
-            border-radius: 8px;
-            width: fit-content;
-        }
+    .price-tag {
+      font-size: 19px;
+      font-weight: 800;
+      color: #34d399;
+      letter-spacing: -0.3px;
+    }
 
-        .limit-pill.unlimited {
-            color: #6ee7b7;
-            background: rgba(16, 185, 129, 0.15);
-            border-color: rgba(16, 185, 129, 0.35);
-        }
+    .card-middle {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+    }
 
-        .speed-note {
-            font-size: 11.5px;
-            color: #94a3b8;
-            margin-top: 1px;
-        }
+    .data-info {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
 
-        .plan-right {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 10px;
-            min-width: 110px;
-        }
+    .total-gb {
+      font-size: 23px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.1;
+    }
 
-        .plan-price {
-            font-size: 18.5px;
-            font-weight: 800;
-            color: var(--emerald-light);
-            text-shadow: 0 0 15px rgba(16, 185, 129, 0.25);
-        }
+    .daily-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      color: #6ee7b7;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      width: fit-content;
+    }
 
-        .order-btn {
-            background: linear-gradient(135deg, #10b981, #059669);
-            color: #fff;
-            border: none;
-            padding: 10px 15px;
-            border-radius: 12px;
-            font-size: 12.5px;
-            font-weight: 700;
-            cursor: pointer;
-            text-decoration: none;
-            text-align: center;
-            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
-            white-space: nowrap;
-        }
+    .sub-note {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
 
-        .order-btn:active {
-            opacity: 0.85;
-            transform: scale(0.97);
-        }
+    .order-btn {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
 
-        .footer {
-            text-align: center;
-            margin-top: 28px;
-            font-size: 12.5px;
-            color: var(--text-muted);
-        }
+    .order-btn:active {
+      transform: scale(0.96);
+      opacity: 0.9;
+    }
 
-        .footer a {
-            color: var(--emerald-light);
-            text-decoration: none;
-            font-weight: 700;
-        }
-    </style>
+    .footer {
+      text-align: center;
+      margin-top: 26px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .footer a {
+      color: #fcd34d;
+      text-decoration: none;
+      font-weight: 700;
+    }
+  </style>
 </head>
 <body>
 
-    <div class="header">
-        <div class="brand-badge">⚡ 1 daqiqada faollashadi</div>
-        <h1>Sayohat eSIM Tariflari</h1>
-        <p>Chet elda roumingsiz qulay, tezkor va arzon internet</p>
-    </div>
+  <div class="header">
+    <div class="brand-badge">⚡ 1 daqiqada faollashadi</div>
+    <h1>🌍 Tezkor eSIM Tariflari</h1>
+    <p>Chet elda roumingsiz qulay, tezkor va arzon internet</p>
+  </div>
 
-    <!-- Yig'iladigan kengaytirilgan eSIM qo'llanmasi -->
-    <details class="guide-box" open>
-        <summary>💡 eSIM o‘zi nima va qanday ishlaydi?</summary>
-        <div class="guide-content">
-            <p><strong>eSIM</strong> — telefoningiz ichiga o‘rnatilgan zamonaviy raqamli SIM-karta. Chet elga borganda pasport bilan navbat kutib plastik karta sotib olish yoki o‘z asosiy raqamingizni telefondan chiqarish shart emas.</p>
-            <p>✅ <strong>Asosiy raqamingiz o‘chmaydi:</strong> SMS-kodlar, bank xabarlari va Telegram o‘z raqamingizda ishlayveradi, internet esa eSIM orqali arzon narxda ishlaydi.</p>
-            <p>1️⃣ O‘zingizga mos tarifni tanlab <strong>«Buyurtma berish»</strong> tugmasini bosing.<br>
-               2️⃣ Sizga maxsus <strong>QR-kod</strong> va o‘rnatish yo‘riqnomasi yuboriladi.<br>
-               3️⃣ Telefon sozlamalaridan (<em>Sozlamalar → Uyali aloqa → eSIM qo‘shish</em>) QR-kodni skaner qilasiz — internet darhol tayyor!</p>
+  <!-- Kengaytirilgan eSIM qo'llanmasi -->
+  <details class="guide-box" open>
+    <summary>💡 eSIM o‘zi nima va qanday ishlaydi?</summary>
+    <div class="guide-content">
+      <p><b>eSIM</b> — telefoningiz ichidagi elektron SIM-karta. Chet elga borganda pasport bilan navbat kutib plastik karta sotib olish yoki o‘z asosiy raqamingizni chiqarish shart emas.</p>
+      <p>✅ <b>Asosiy raqamingiz o‘chmaydi:</b> SMS-kodlar, bank xabarlari va Telegram o‘z raqamingizda ishlayveradi, internet esa eSIM orqali arzon narxda ishlaydi.</p>
+      <p>1️⃣ Mos tarifni tanlab <b>«Buyurtma»</b> tugmasini bosing.<br>
+         2️⃣ Sizga maxsus <b>QR-kod</b> va o‘rnatish yo‘riqnomasi yuboriladi.<br>
+         3️⃣ Telefon sozlamalaridan (<i>Sozlamalar → Uyali aloqa → eSIM qo‘shish</i>) skaner qilasiz — internet darhol tayyor!</p>
+    </div>
+  </details>
+
+  <!-- Kengaytirilgan muhim eslatma -->
+  <div class="info-card">
+    <div class="info-title">📌 Tariflar bo‘yicha muhim eslatma:</div>
+    <ul class="info-list">
+      <li><b>Kunlik limitli tariflar (1 GB, 1.5 GB, 2 GB, 3 GB, 5 GB, 100 GB):</b> Har 24 soat ichida faqat belgilangan limitgacha yuqori tezlikdagi internet ishlatishingiz mumkin. Bir kunda ortib qolgan megabaytlar keyingi kunga qo‘shilmaydi (har 24 soatda yangi limit beriladi).</li>
+      <li><b>Kunlik cheklovsiz umumiy paketlar (210 GB, 30 GB, 50 GB):</b> Kunlik cheklov yo‘q — butun amal qilish muddati davomida istalgan kuni xohlagancha gigabayt sarflashingiz mumkin (bir kunda 10 GB ishlatsangiz ham bo‘ladi).</li>
+      <li><b>100 GB (10 Mbit/s) tariflari:</b> Tezligi 10 Mbit/s gacha cheklangan, lekin Telegram, Instagram, YouTube videolar, Google Xarita va videoqo‘ng‘iroqlarni qotmasdan bemalol ishlatish uchun juda qulay va arziydigan tarif.</li>
+    </ul>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" id="tab-sa" onclick="switchCountry('sa')">🇸🇦 Saudiya (SAR)</button>
+    <button class="tab-btn" id="tab-tr" onclick="switchCountry('tr')">🇹🇷 Turkiya (TRY)</button>
+  </div>
+
+  <div class="plans-list" id="plans-container"></div>
+
+  <div class="footer">
+    Savollar va buyurtmalar uchun: <a href="https://t.me/esim_Sa" target="_blank">@esim_Sa</a>
+  </div>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      if (tg.setHeaderColor) tg.setHeaderColor('#070d17');
+      if (tg.setBackgroundColor) tg.setBackgroundColor('#070d17');
+    }
+
+    const ADMIN_USERNAME = "esim_Sa";
+
+    const plansData = {
+      sa: [
+        { days: "1 kunlik", total: "Jami: 500 MB", daily: "Kunlik limit: 500 MB", note: "1 kunlik tezkor internet", price: "1,5 SAR" },
+        { days: "1 kunlik", total: "Jami: 3 GB", daily: "Kunlik limit: 3 GB", note: "1 kunlik to‘liq trafik", price: "9 SAR" },
+        { days: "1 kunlik", total: "Jami: 100 GB", daily: "Kunlik limit: 100 GB", note: "Tezlik: 10 Mbit/s (o‘rtacha ishlatishga zo‘r)", price: "18 SAR", highlight: true },
+        { days: "3 kunlik", total: "Jami: 3 GB", daily: "Kunlik limit: 1 GB / kun", note: "Har 24 soatda 1 GB yangilanadi", price: "12 SAR" },
+        { days: "3 kunlik", total: "Jami: 4,5 GB", daily: "Kunlik limit: 1.5 GB / kun", note: "Har 24 soatda 1.5 GB yangilanadi", price: "14 SAR" },
+        { days: "5 kunlik", total: "Jami: 7,5 GB", daily: "Kunlik limit: 1.5 GB / kun", note: "Har 24 soatda 1.5 GB yangilanadi", price: "21 SAR" },
+        { days: "5 kunlik", total: "Jami: 10 GB", daily: "Kunlik limit: 2 GB / kun", note: "Har 24 soatda 2 GB yangilanadi", price: "30 SAR" },
+        { days: "7 kunlik", total: "Jami: 10,5 GB", daily: "Kunlik limit: 1.5 GB / kun", note: "1 haftalik qulay paket", price: "27 SAR" },
+        { days: "7 kunlik", total: "Jami: 14 GB", daily: "Kunlik limit: 2 GB / kun", note: "Faol internet foydalanuvchilari uchun", price: "41 SAR" },
+        { days: "10 kunlik", total: "Jami: 15 GB", daily: "Kunlik limit: 1.5 GB / kun", note: "10 kunlik barqaror aloqa", price: "34 SAR" },
+        { days: "15 kunlik", total: "Jami: 22,5 GB", daily: "Kunlik limit: 1.5 GB / kun", note: "Umra safari uchun qulay tarif", price: "45 SAR" },
+        { days: "30 kunlik", total: "Jami: 45 GB", daily: "Kunlik limit: 1.5 GB / kun", note: "1 oylik barqaror internet", price: "72 SAR", highlight: true },
+        { days: "30 kunlik", total: "Jami: 210 GB", daily: "Kunlik cheklovsiz (umumiy paket)", note: "Maksimal hajm • Istalgan kuni sarflang", price: "122 SAR", highlight: true }
+      ],
+      tr: [
+        { days: "1 kunlik", total: "Jami: 500 MB", daily: "Kunlik limit: 500 MB", note: "Qisqa safar uchun", price: "15 TRY" },
+        { days: "1 kunlik", total: "Jami: 3 GB", daily: "Kunlik limit: 3 GB", note: "1 kunlik tezkor trafik", price: "50 TRY" },
+        { days: "1 kunlik", total: "Jami: 100 GB", daily: "Kunlik limit: 100 GB", note: "Tezlik: 10 Mbit/s (o‘rtacha ishlatishga zo‘r)", price: "70 TRY", highlight: true },
+        { days: "3 kunlik", total: "Jami: 9 GB", daily: "Kunlik limit: 3 GB / kun", note: "Har 24 soatda 3 GB yangilanadi", price: "90 TRY" },
+        { days: "3 kunlik", total: "Jami: 15 GB", daily: "Kunlik limit: 5 GB / kun", note: "Har 24 soatda 5 GB yangilanadi", price: "150 TRY" },
+        { days: "3 kunlik", total: "Jami: 300 GB", daily: "Kunlik limit: 100 GB / kun", note: "Tezlik: 10 Mbit/s", price: "170 TRY", highlight: true },
+        { days: "5 kunlik", total: "Jami: 15 GB", daily: "Kunlik limit: 3 GB / kun", note: "Har 24 soatda 3 GB yangilanadi", price: "140 TRY" },
+        { days: "5 kunlik", total: "Jami: 500 GB", daily: "Kunlik limit: 100 GB / kun", note: "Tezlik: 10 Mbit/s", price: "250 TRY", highlight: true },
+        { days: "7 kunlik", total: "Jami: 7 GB", daily: "Kunlik limit: 1 GB / kun", note: "1 haftalik qulay tarif", price: "90 TRY" },
+        { days: "7 kunlik", total: "Jami: 21 GB", daily: "Kunlik limit: 3 GB / kun", note: "Har 24 soatda 3 GB yangilanadi", price: "190 TRY" },
+        { days: "7 kunlik", total: "Jami: 700 GB", daily: "Kunlik limit: 100 GB / kun", note: "Tezlik: 10 Mbit/s", price: "330 TRY", highlight: true },
+        { days: "14 kunlik", total: "Jami: 14 GB", daily: "Kunlik limit: 1 GB / kun", note: "2 haftalik optimal paket", price: "150 TRY" },
+        { days: "14 kunlik", total: "Jami: 28 GB", daily: "Kunlik limit: 2 GB / kun", note: "Video va qo‘ng‘iroqlar uchun", price: "240 TRY" },
+        { days: "15 kunlik", total: "Jami: 45 GB", daily: "Kunlik limit: 3 GB / kun", note: "Har 24 soatda 3 GB yangilanadi", price: "380 TRY" },
+        { days: "30 kunlik", total: "Jami: 30 GB", daily: "Kunlik limit: 1 GB / kun", note: "1 oylik qulay internet", price: "270 TRY" },
+        { days: "30 kunlik", total: "Jami: 60 GB", daily: "Kunlik limit: 2 GB / kun", note: "Har 24 soatda 2 GB yangilanadi", price: "430 TRY" },
+        { days: "30 kunlik", total: "Jami: 30 GB", daily: "Kunlik cheklovsiz (umumiy paket)", note: "Butun oyga umumiy trafik", price: "290 TRY", highlight: true },
+        { days: "30 kunlik", total: "Jami: 50 GB", daily: "Kunlik cheklovsiz (umumiy paket)", note: "Katta hajmli cheklovsiz paket", price: "520 TRY", highlight: true }
+      ]
+    };
+
+    let currentCountry = 'sa';
+
+    function switchCountry(country) {
+      currentCountry = country;
+      document.getElementById('tab-sa').classList.toggle('active', country === 'sa');
+      document.getElementById('tab-tr').classList.toggle('active', country === 'tr');
+      renderPlans();
+    }
+
+    function orderPlan(countryName, plan) {
+      const cleanTotal = plan.total.replace("Jami: ", "");
+      const text = `Assalomu alaykum! eSIM buyurtma qilmoqchiman:\n\n🌍 Davlat: ${countryName}\n📦 Tarif: ${cleanTotal} (${plan.days})\n📊 Sharti: ${plan.daily}\n💰 Narxi: ${plan.price}`;
+      const url = `https://t.me/${ADMIN_USERNAME}?text=${encodeURIComponent(text)}`;
+      if (tg && tg.openTelegramLink) {
+        tg.openTelegramLink(url);
+      } else {
+        window.open(url, '_blank');
+      }
+    }
+
+    function renderPlans() {
+      const container = document.getElementById('plans-container');
+      const list = plansData[currentCountry];
+      const countryLabel = currentCountry === 'sa' ? 'Saudiya Arabistoni' : 'Turkiya';
+
+      container.innerHTML = list.map((plan) => `
+        <div class="plan-card ${plan.highlight ? 'highlight' : ''}">
+          <div class="card-top">
+            <span class="duration-pill">⏳ ${plan.days}</span>
+            <span class="price-tag">${plan.price}</span>
+          </div>
+          <div class="card-middle">
+            <div class="data-info">
+              <div class="total-gb">${plan.total}</div>
+              <div class="daily-badge">${plan.daily}</div>
+              <div class="sub-note">${plan.note}</div>
+            </div>
+            <button class="order-btn" onclick='orderPlan("${countryLabel}", ${JSON.stringify(plan)})'>
+              Buyurtma
+            </button>
+          </div>
         </div>
-    </details>
+      `).join('');
+    }
 
-    <!-- Kengaytirilgan muhim izoh -->
-    <div class="notice-card">
-        <div class="notice-title">📌 Tariflar bo‘yicha muhim izoh:</div>
-        <ul>
-            <li><strong>Kunlik limitli tariflar (1 GB, 1.5 GB, 2 GB, 3 GB, 5 GB, 100 GB):</strong> Har 24 soat ichida faqat belgilangan limitgacha yuqori tezlikdagi internet ishlatishingiz mumkin. Bir kunda ortib qolgan megabaytlar keyingi kunga qo‘shilmaydi (har 24 soatda yangi limit beriladi).</li>
-            <li><strong>Kunlik cheklovsiz umumiy paketlar (masalan: 210 GB, 30 GB, 50 GB):</strong> Kunlik cheklov yo‘q — butun amal qilish muddati davomida istalgan kuni xohlagancha gigabayt sarflashingiz mumkin (bir kunda 10 GB ishlatsangiz ham bo‘ladi).</li>
-            <li><strong>100 GB (10 Mbit/s) tariflari:</strong> Maksimal tezlik 10 Mbit/s gacha cheklangan, ammo Telegram, Instagram, YouTube videolar, Google Xarita va videoqo‘ng‘iroqlarni qotmasdan, bemalol ishlatish uchun juda qulay va arziydigan tarif.</li>
-        </ul>
-    </div>
-
-    <!-- Davlatlar -->
-    <div class="tabs">
-        <button class="tab-btn active" onclick="switchTab('saudi', this)">🇸🇦 Saudiya (SAR)</button>
-        <button class="tab-btn" onclick="switchTab('turkey', this)">🇹🇷 Turkiya (TRY)</button>
-    </div>
-
-    <!-- Tarif kartochkalari -->
-    <div id="saudi" class="plans-container active"></div>
-    <div id="turkey" class="plans-container"></div>
-
-    <div class="footer">
-        Savollar va buyurtmalar uchun: <a href="https://t.me/esim_Sa" target="_blank">@esim_Sa</a>
-    </div>
-
-    <script>
-        const tg = window.Telegram.WebApp;
-        tg.expand();
-        if (tg.setHeaderColor) tg.setHeaderColor('#060911');
-        if (tg.setBackgroundColor) tg.setBackgroundColor('#060911');
-
-        const USERNAME = "esim_Sa";
-
-        const plansData = {
-            saudi: [
-                { days: "1 kunlik", total: "Jami: 500 MB", limit: "⚡ Kunlik limit: 500 MB", price: "1,5 SAR" },
-                { days: "1 kunlik", total: "Jami: 3 GB", limit: "⚡ Kunlik limit: 3 GB", price: "9 SAR" },
-                { days: "1 kunlik", total: "Jami: 100 GB", limit: "⚡ Kunlik limit: 100 GB", note: "Tezlik: 10 Mbit/s (o‘rtacha ishlatishga zo‘r)", price: "18 SAR", popular: true },
-                { days: "3 kunlik", total: "Jami: 3 GB", limit: "⚡ Kunlik limit: 1 GB / kun", price: "12 SAR" },
-                { days: "3 kunlik", total: "Jami: 4,5 GB", limit: "⚡ Kunlik limit: 1.5 GB / kun", price: "14 SAR" },
-                { days: "5 kunlik", total: "Jami: 7,5 GB", limit: "⚡ Kunlik limit: 1.5 GB / kun", price: "21 SAR" },
-                { days: "5 kunlik", total: "Jami: 10 GB", limit: "⚡ Kunlik limit: 2 GB / kun", price: "30 SAR" },
-                { days: "7 kunlik", total: "Jami: 10,5 GB", limit: "⚡ Kunlik limit: 1.5 GB / kun", price: "27 SAR" },
-                { days: "7 kunlik", total: "Jami: 14 GB", limit: "⚡ Kunlik limit: 2 GB / kun", price: "41 SAR" },
-                { days: "10 kunlik", total: "Jami: 15 GB", limit: "⚡ Kunlik limit: 1.5 GB / kun", price: "34 SAR" },
-                { days: "15 kunlik", total: "Jami: 22,5 GB", limit: "⚡ Kunlik limit: 1.5 GB / kun", price: "45 SAR" },
-                { days: "30 kunlik", total: "Jami: 45 GB", limit: "⚡ Kunlik limit: 1.5 GB / kun", price: "72 SAR", popular: true },
-                { days: "30 kunlik", total: "Jami: 210 GB", limit: "♾️ Kunlik cheklovsiz (umumiy paket)", unlimited: true, price: "122 SAR", popular: true }
-            ],
-            turkey: [
-                { days: "1 kunlik", total: "Jami: 500 MB", limit: "⚡ Kunlik limit: 500 MB", price: "15 TRY" },
-                { days: "1 kunlik", total: "Jami: 3 GB", limit: "⚡ Kunlik limit: 3 GB", price: "50 TRY" },
-                { days: "1 kunlik", total: "Jami: 100 GB", limit: "⚡ Kunlik limit: 100 GB", note: "Tezlik: 10 Mbit/s (o‘rtacha ishlatishga zo‘r)", price: "70 TRY", popular: true },
-                { days: "3 kunlik", total: "Jami: 9 GB", limit: "⚡ Kunlik limit: 3 GB / kun", price: "90 TRY" },
-                { days: "3 kunlik", total: "Jami: 15 GB", limit: "⚡ Kunlik limit: 5 GB / kun", price: "150 TRY" },
-                { days: "3 kunlik", total: "Jami: 300 GB", limit: "⚡ Kunlik limit: 100 GB / kun", note: "Tezlik: 10 Mbit/s", price: "170 TRY", popular: true },
-                { days: "5 kunlik", total: "Jami: 15 GB", limit: "⚡ Kunlik limit: 3 GB / kun", price: "140 TRY" },
-                { days: "5 kunlik", total: "Jami: 500 GB", limit: "⚡ Kunlik limit: 100 GB / kun", note: "Tezlik: 10 Mbit/s", price: "250 TRY", popular: true },
-                { days: "7 kunlik", total: "Jami: 7 GB", limit: "⚡ Kunlik limit: 1 GB / kun", price: "90 TRY" },
-                { days: "7 kunlik", total: "Jami: 21 GB", limit: "⚡ Kunlik limit: 3 GB / kun", price: "190 TRY" },
-                { days: "7 kunlik", total: "Jami: 700 GB", limit: "⚡ Kunlik limit: 100 GB / kun", note: "Tezlik: 10 Mbit/s", price: "330 TRY", popular: true },
-                { days: "14 kunlik", total: "Jami: 14 GB", limit: "⚡ Kunlik limit: 1 GB / kun", price: "150 TRY" },
-                { days: "14 kunlik", total: "Jami: 28 GB", limit: "⚡ Kunlik limit: 2 GB / kun", price: "240 TRY" },
-                { days: "15 kunlik", total: "Jami: 45 GB", limit: "⚡ Kunlik limit: 3 GB / kun", price: "380 TRY" },
-                { days: "30 kunlik", total: "Jami: 30 GB", limit: "⚡ Kunlik limit: 1 GB / kun", price: "270 TRY" },
-                { days: "30 kunlik", total: "Jami: 60 GB", limit: "⚡ Kunlik limit: 2 GB / kun", price: "430 TRY" },
-                { days: "30 kunlik", total: "Jami: 30 GB", limit: "♾️ Kunlik cheklovsiz (umumiy paket)", unlimited: true, price: "290 TRY", popular: true },
-                { days: "30 kunlik", total: "Jami: 50 GB", limit: "♾️ Kunlik cheklovsiz (umumiy paket)", unlimited: true, price: "520 TRY", popular: true }
-            ]
-        };
-
-        function renderPlans(countryKey, countryName) {
-            const container = document.getElementById(countryKey);
-            container.innerHTML = "";
-
-            plansData[countryKey].forEach(plan => {
-                const cleanLimit = plan.limit.replace("⚡ ", "").replace("♾️ ", "");
-                const msg = `Assalomu alaykum! Men ${countryName} uchun "${plan.days} — ${plan.total} (${cleanLimit}) — ${plan.price}" eSIM tarifini olmoqchiman.`;
-                const link = `https://t.me/${USERNAME}?text=${encodeURIComponent(msg)}`;
-
-                const card = document.createElement("div");
-                card.className = `plan-card ${plan.popular ? "popular" : ""}`;
-                card.innerHTML = `
-                    <div class="plan-left">
-                        <span class="plan-days">📅 ${plan.days}</span>
-                        <div class="plan-total">${plan.total}</div>
-                        <div class="limit-pill ${plan.unlimited ? "unlimited" : ""}">${plan.limit}</div>
-                        ${plan.note ? `<div class="speed-note">${plan.note}</div>` : ""}
-                    </div>
-                    <div class="plan-right">
-                        <div class="plan-price">${plan.price}</div>
-                        <a href="${link}" target="_blank" class="order-btn">Buyurtma berish</a>
-                    </div>
-                `;
-                container.appendChild(card);
-            });
-        }
-
-        function switchTab(country, btn) {
-            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-            btn.classList.add("active");
-
-            document.querySelectorAll(".plans-container").forEach(c => c.classList.remove("active"));
-            document.getElementById(country).classList.add("active");
-        }
-
-        renderPlans("saudi", "Saudiya Arabistoni");
-        renderPlans("turkey", "Turkiya");
-    </script>
+    renderPlans();
+  </script>
 </body>
 </html>
