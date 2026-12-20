@@ -35,8 +35,42 @@
       background-image: var(--bg-gradient);
       color: var(--text-main);
       min-height: 100vh;
-      padding: 16px 14px 44px;
+      padding: 14px 14px 44px;
       line-height: 1.48;
+    }
+
+    /* Til tanlash paneli */
+    .lang-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 7px 4px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .lang-btn.active {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
     }
 
     /* Header */
@@ -74,7 +108,7 @@
       margin-top: 4px;
     }
 
-    /* Qo'llanma ochish tugmasi (Tariflarga xalaqit bermaydi) */
+    /* Qo'llanma ochish tugmasi */
     .guide-trigger-btn {
       width: 100%;
       background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(99, 102, 241, 0.16));
@@ -82,12 +116,14 @@
       color: #e0f2fe;
       padding: 12px 14px;
       border-radius: 15px;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+      text-align: left;
       margin-bottom: 12px;
       transition: all 0.2s ease;
     }
@@ -100,6 +136,7 @@
       font-size: 12px;
       color: #38bdf8;
       transition: transform 0.25s ease;
+      flex-shrink: 0;
     }
 
     .guide-trigger-btn.open span.arrow {
@@ -178,7 +215,7 @@
       border-left: 3px solid #38bdf8;
     }
 
-    /* Telefon menyusi vizual rasmi (Mockup) */
+    /* Telefon menyusi vizual rasmi */
     .phone-mockup {
       background: #090e1a;
       border: 1.5px solid #334155;
@@ -221,6 +258,7 @@
       background: #10b981;
       border-radius: 20px;
       position: relative;
+      flex-shrink: 0;
     }
 
     .mockup-toggle::after {
@@ -454,114 +492,48 @@
 </head>
 <body>
 
-  <div class="header">
-    <div class="brand-badge">⚡ 5 daqiqada faollashadi</div>
-    <h1>🌍 Tezkor eSIM Tariflari</h1>
-    <p>Chet elda qulay, tezkor va arzon internet</p>
+  <!-- 4 ta til tugmasi -->
+  <div class="lang-bar">
+    <button class="lang-btn active" id="lang-uz" onclick="setLang('uz')">🇺🇿 O‘zbek</button>
+    <button class="lang-btn" id="lang-ru" onclick="setLang('ru')">🇷🇺 Русский</button>
+    <button class="lang-btn" id="lang-ky" onclick="setLang('ky')">🇰🇬 Кыргыз</button>
+    <button class="lang-btn" id="lang-tr" onclick="setLang('tr')">🇹🇷 Türkçe</button>
   </div>
 
-  <!-- Tariflarga xalaqit bermaydigan ixcham qo'llanma tugmasi -->
+  <div class="header">
+    <div class="brand-badge" id="ui-badge">⚡ 5 daqiqada faollashadi</div>
+    <h1 id="ui-title">🌍 Tezkor eSIM Tariflari</h1>
+    <p id="ui-subtitle">Chet elda  qulay, tezkor va arzon internet</p>
+  </div>
+
+  <!-- Qo'llanma tugmasi -->
   <button class="guide-trigger-btn" id="guideToggleBtn" onclick="toggleGuide()">
-    <span>📲 Mos telefonlar va eSIM ulash (iPhone / Android / Redmi)</span>
+    <span id="ui-guide-btn">📲 Mos telefonlar va eSIM ulash (iPhone / Android / Redmi)</span>
     <span class="arrow">▼</span>
   </button>
 
   <!-- Yig'iladigan Qo'llanma Bo'limi -->
   <div class="guide-drawer" id="guideDrawer">
     <div class="device-tabs">
-      <button class="dev-btn active" onclick="switchDevice('models', this)">📱 Mos telefonlar</button>
-      <button class="dev-btn" onclick="switchDevice('iphone', this)">🍏 iPhone ulash</button>
-      <button class="dev-btn" onclick="switchDevice('android', this)">🤖 Android / Samsung</button>
-      <button class="dev-btn" onclick="switchDevice('redmi', this)">🟠 Redmi / Xiaomi</button>
+      <button class="dev-btn active" id="dev-tab-models" onclick="switchDevice('models', this)">📱 Mos telefonlar</button>
+      <button class="dev-btn" id="dev-tab-iphone" onclick="switchDevice('iphone', this)">🍏 iPhone ulash</button>
+      <button class="dev-btn" id="dev-tab-android" onclick="switchDevice('android', this)">🤖 Android / Samsung</button>
+      <button class="dev-btn" id="dev-tab-redmi" onclick="switchDevice('redmi', this)">🟠 Redmi / Xiaomi</button>
     </div>
 
-    <!-- 1. Mos telefonlar -->
-    <div class="dev-panel active" id="panel-models">
-      <h3>🔍 Telefoningizda eSIM bormi? (10 soniyada tekshirish)</h3>
-      <div class="step-list">
-        <li>Qo‘ng‘iroq qilish joyiga <b>*#06#</b> tering. Ekranda <b>EID</b> (32 xonali raqam) chiqsa — telefoningizda eSIM 100% ishlaydi!</li>
-      </div>
-      <div class="model-box">
-        <b>🍏 Apple iPhone:</b>
-        iPhone XR, XS, 11, 12, 13, 14, 15, 16 va undan yangi barcha modellar (Xitoy/GonKong 2 ta fizik SIM-kartali versiyalaridan tashqari).
-      </div>
-      <div class="model-box">
-        <b>🌌 Samsung Galaxy:</b>
-        S20, S21, S22, S23, S24, S25 seriyalari, Note 20, Z Flip va Z Fold (barcha avlodlari), A54, A55, A35 (Yevropa/global versiyalari).
-      </div>
-      <div class="model-box">
-        <b>🟠 Xiaomi / Redmi / Poco:</b>
-        Redmi Note 11 Pro 5G, Note 12 Pro+, Note 13 Pro / Pro+, Note 14 Pro / Pro+, Xiaomi 12T Pro, 13, 13T, 14, 14T, 15 seriyalari.
-      </div>
-      <div class="model-box">
-        <b>🔵 Google Pixel va boshqalar:</b>
-        Pixel 4 dan Pixel 9 gacha barcha modellar, Honor Magic 4/5/6/7 Pro, Huawei P40 / Mate 40 Pro.
-      </div>
-    </div>
-
-    <!-- 2. iPhone qo'llanma + vizual rasm -->
-    <div class="dev-panel" id="panel-iphone">
-      <h3>🍏 iPhone'ga eSIM ulash (4 qadam):</h3>
-      <ul class="step-list">
-        <li><b>1-qadam:</b> Telefoningizni Wi-Fi ga ulang va <b>Sozlamalar (Settings)</b> ga kiring.</li>
-        <li><b>2-qadam:</b> <b>Uyali aloqa (Cellular / Mobile Service)</b> $\rightarrow$ <b>eSIM qo‘shish (Add eSIM)</b> tugmasini bosing.</li>
-        <li><b>3-qadam:</b> <b>QR-koddan foydalanish (Use QR Code)</b> ni tanlab, biz yuborgan QR-kodni kamerada skaner qiling (yoki galereyadan tanlang).</li>
-        <li><b>4-qadam:</b> Safar mamlakatiga yetib borgach, yangi eSIM ichiga kirib <b>Data Roaming</b> tugmasini yoqib qo‘ying!</li>
-      </ul>
-      <div class="phone-mockup">
-        <div class="mockup-bar"><span>iOS Sozlamalar ko‘rinishi</span><span>📶 Wi-Fi</span></div>
-        <div class="mockup-row"><span>1. Settings $\rightarrow$ Cellular (Uyali aloqa)</span><span>›</span></div>
-        <div class="mockup-row highlight-step"><span>2. ➕ Add eSIM $\rightarrow$ Use QR Code</span><span>📷</span></div>
-        <div class="mockup-row highlight-step"><span>3. Data Roaming (Rouming ma'lumotlari)</span><div class="mockup-toggle"></div></div>
-      </div>
-    </div>
-
-    <!-- 3. Android / Samsung qo'llanma + vizual rasm -->
-    <div class="dev-panel" id="panel-android">
-      <h3>🤖 Samsung / Android'ga eSIM ulash:</h3>
-      <ul class="step-list">
-        <li><b>1-qadam:</b> Wi-Fi ga ulaning va <b>Sozlamalar (Settings)</b> $\rightarrow$ <b>Ulanishlar (Connections)</b> bo‘limiga kiring.</li>
-        <li><b>2-qadam:</b> <b>SIM-karta menejeri (SIM Manager)</b> $\rightarrow$ <b>eSIM qo‘shish (Add eSIM)</b> ni bosing.</li>
-        <li><b>3-qadam:</b> <b>QR-kodni skanerlash</b> orqali kodni o‘qiting va <b>Qo‘shish (Add)</b> tugmasini bosing.</li>
-        <li><b>4-qadam:</b> Mobil internetni (Mobile Data) yangi eSIM'ga o‘tkazing va <b>Data Roaming</b> ni yoqing.</li>
-      </ul>
-      <div class="phone-mockup">
-        <div class="mockup-bar"><span>Android / Samsung menyusi</span><span>⚙️ Settings</span></div>
-        <div class="mockup-row"><span>1. Connections $\rightarrow$ SIM Manager</span><span>›</span></div>
-        <div class="mockup-row highlight-step"><span>2. ➕ Add eSIM $\rightarrow$ Scan QR code</span><span>📷</span></div>
-        <div class="mockup-row highlight-step"><span>3. Mobile Networks $\rightarrow$ Data Roaming</span><div class="mockup-toggle"></div></div>
-      </div>
-    </div>
-
-    <!-- 4. Redmi / Xiaomi qo'llanma + vizual rasm -->
-    <div class="dev-panel" id="panel-redmi">
-      <h3>🟠 Redmi / Xiaomi'ga eSIM ulash:</h3>
-      <ul class="step-list">
-        <li><b>1-qadam:</b> Wi-Fi ga ulaning va <b>Sozlamalar (Settings)</b> $\rightarrow$ <b>Mobil tarmoqlar (Mobile networks)</b> ga kiring.</li>
-        <li><b>2-qadam:</b> Pastga tushib <b>eSIM dan foydalanish (Use eSIM)</b> tugmasini yoqing (ekran biroz yangilanadi).</li>
-        <li><b>3-qadam:</b> <b>eSIM boshqaruvi (Manage eSIM)</b> $\rightarrow$ <b>eSIM qo‘shish (Add eSIM)</b> ni bosing va QR-kodni skaner qiling.</li>
-        <li><b>4-qadam:</b> Internet uchun shu eSIM'ni tanlang va <b>Data Roaming (Ma'lumotlar roumingi)</b> ni yoqing.</li>
-      </ul>
-      <div class="phone-mockup">
-        <div class="mockup-bar"><span>MIUI / HyperOS (Redmi)</span><span>🟠 Xiaomi</span></div>
-        <div class="mockup-row"><span>1. Settings $\rightarrow$ Mobile networks</span><span>›</span></div>
-        <div class="mockup-row highlight-step"><span>2. Use eSIM (eSIM'ni yoqish)</span><div class="mockup-toggle"></div></div>
-        <div class="mockup-row highlight-step"><span>3. Manage eSIM $\rightarrow$ ➕ Add eSIM</span><span>📷</span></div>
-        <div class="mockup-row highlight-step"><span>4. Data Roaming (Rouming)</span><div class="mockup-toggle"></div></div>
-      </div>
-    </div>
+    <div class="dev-panel active" id="panel-models"></div>
+    <div class="dev-panel" id="panel-iphone"></div>
+    <div class="dev-panel" id="panel-android"></div>
+    <div class="dev-panel" id="panel-redmi"></div>
   </div>
 
   <!-- Muhim eslatma -->
   <div class="info-card">
-    <div class="info-title">📌 Tariflar bo‘yicha muhim eslatma:</div>
-    <ul class="info-list">
-      <li><b>Kunlik limitli tariflar (1 GB, 1.5 GB, 2 GB, 3 GB, 5 GB, 100 GB):</b> Har 24 soat ichida faqat belgilangan limitgacha yuqori tezlikdagi internet ishlatishingiz mumkin. Bir kunda ortib qolgan megabaytlar keyingi kunga qo‘shilmaydi (har 24 soatda yangi limit beriladi).</li>
-      <li><b>Kunlik cheklovsiz umumiy paketlar (210 GB, 30 GB, 50 GB):</b> Kunlik cheklov yo‘q — butun amal qilish muddati davomida istalgan kuni xohlagancha gigabayt sarflashingiz mumkin (bir kunda 10 GB ishlatsangiz ham bo‘ladi).</li>
-      <li><b>100 GB (10 Mbit/s) tariflari:</b> Tezligi 10 Mbit/s gacha cheklangan, lekin Telegram, Instagram, YouTube videolar, Google Xarita va videoqo‘ng‘iroqlarni qotmasdan bemalol ishlatish uchun juda qulay va arziydigan tarif.</li>
-    </ul>
+    <div class="info-title" id="ui-notice-title">📌 Tariflar bo‘yicha muhim eslatma:</div>
+    <ul class="info-list" id="ui-notice-list"></ul>
   </div>
 
+  <!-- Davlatlar -->
   <div class="tabs">
     <button class="tab-btn active" id="tab-sa" onclick="switchCountry('sa')">🇸🇦 Saudiya (SAR)</button>
     <button class="tab-btn" id="tab-tr" onclick="switchCountry('tr')">🇹🇷 Turkiya (TRY)</button>
@@ -570,7 +542,7 @@
   <div class="plans-list" id="plans-container"></div>
 
   <div class="footer">
-    Savollar va buyurtmalar uchun: <a href="https://t.me/esim_Sa" target="_blank">@esim_Sa</a>
+    <span id="ui-footer">Savollar va buyurtmalar uchun:</span> <a href="https://t.me/esim_Sa" target="_blank">@esim_Sa</a>
   </div>
 
   <script>
@@ -583,12 +555,526 @@
     }
 
     const ADMIN_USERNAME = "esim_Sa";
+    let currentLang = localStorage.getItem('esim_lang') || 'uz';
+    let currentCountry = 'sa';
+
+    const translations = {
+      uz: {
+        badge: "⚡ 1 daqiqada faollashadi",
+        title: "🌍 Tezkor eSIM Tariflari",
+        subtitle: "Chet elda roumingsiz qulay, tezkor va arzon internet",
+        guideBtn: "📲 Mos telefonlar va eSIM ulash (iPhone / Android / Redmi)",
+        devTabs: {
+          models: "📱 Mos telefonlar",
+          iphone: "🍏 iPhone ulash",
+          android: "🤖 Android / Samsung",
+          redmi: "🟠 Redmi / Xiaomi"
+        },
+        panels: {
+          models: `
+            <h3>🔍 Telefoningizda eSIM bormi? (10 soniyada tekshirish)</h3>
+            <div class="step-list">
+              <li>Qo‘ng‘iroq qilish joyiga <b>*#06#</b> tering. Ekranda <b>EID</b> (32 xonali raqam) chiqsa — telefoningizda eSIM 100% ishlaydi!</li>
+            </div>
+            <div class="model-box"><b>🍏 Apple iPhone:</b>iPhone XR, XS, 11, 12, 13, 14, 15, 16 va undan yangi barcha modellar (Xitoy/GonKong 2 fizik SIM versiyalaridan tashqari).</div>
+            <div class="model-box"><b>🌌 Samsung Galaxy:</b>S20, S21, S22, S23, S24, S25 seriyalari, Note 20, Z Flip / Z Fold, A54, A55, A35 (Yevropa/global versiyalar).</div>
+            <div class="model-box"><b>🟠 Xiaomi / Redmi / Poco:</b>Redmi Note 11 Pro 5G, Note 12 Pro+, Note 13 Pro/Pro+, Note 14 Pro/Pro+, Xiaomi 12T Pro, 13, 13T, 14, 14T, 15.</div>
+            <div class="model-box"><b>🔵 Google Pixel va boshqalar:</b>Pixel 4 dan Pixel 9 gacha barcha modellar, Honor Magic 4/5/6/7 Pro, Huawei P40 / Mate 40 Pro.</div>
+          `,
+          iphone: `
+            <h3>🍏 iPhone'ga eSIM ulash (4 qadam):</h3>
+            <ul class="step-list">
+              <li><b>1-qadam:</b> Telefoningizni Wi-Fi ga ulang va <b>Sozlamalar (Settings)</b> ga kiring.</li>
+              <li><b>2-qadam:</b> <b>Uyali aloqa (Cellular)</b> → <b>eSIM qo‘shish (Add eSIM)</b> tugmasini bosing.</li>
+              <li><b>3-qadam:</b> <b>QR-koddan foydalanish (Use QR Code)</b> ni tanlab, biz yuborgan QR-kodni skaner qiling.</li>
+              <li><b>4-qadam:</b> Safar davlatiga yetib borgach, yangi eSIM ichiga kirib <b>Data Roaming</b> tugmasini yoqing!</li>
+            </ul>
+            <div class="phone-mockup">
+              <div class="mockup-bar"><span>iOS Sozlamalar ko‘rinishi</span><span>📶 Wi-Fi</span></div>
+              <div class="mockup-row"><span>1. Settings → Cellular (Uyali aloqa)</span><span>›</span></div>
+              <div class="mockup-row highlight-step"><span>2. ➕ Add eSIM → Use QR Code</span><span>📷</span></div>
+              <div class="mockup-row highlight-step"><span>3. Data Roaming (Rouming)</span><div class="mockup-toggle"></div></div>
+            </div>
+          `,
+          android: `
+            <h3>🤖 Samsung / Android'ga eSIM ulash:</h3>
+            <ul class="step-list">
+              <li><b>1-qadam:</b> Wi-Fi ga ulaning va <b>Sozlamalar (Settings)</b> → <b>Ulanishlar (Connections)</b> ga kiring.</li>
+              <li><b>2-qadam:</b> <b>SIM-karta menejeri (SIM Manager)</b> → <b>eSIM qo‘shish (Add eSIM)</b> ni bosing.</li>
+              <li><b>3-qadam:</b> <b>QR-kodni skanerlash</b> orqali kodni o‘qiting va <b>Qo‘shish</b> tugmasini bosing.</li>
+              <li><b>4-qadam:</b> Mobil internetni yangi eSIM'ga o‘tkazing va <b>Data Roaming</b> ni yoqing.</li>
+            </ul>
+            <div class="phone-mockup">
+              <div class="mockup-bar"><span>Android / Samsung menyusi</span><span>⚙️ Settings</span></div>
+              <div class="mockup-row"><span>1. Connections → SIM Manager</span><span>›</span></div>
+              <div class="mockup-row highlight-step"><span>2. ➕ Add eSIM → Scan QR code</span><span>📷</span></div>
+              <div class="mockup-row highlight-step"><span>3. Mobile Networks → Data Roaming</span><div class="mockup-toggle"></div></div>
+            </div>
+          `,
+          redmi: `
+            <h3>🟠 Redmi / Xiaomi'ga eSIM ulash:</h3>
+            <ul class="step-list">
+              <li><b>1-qadam:</b> Wi-Fi ga ulaning va <b>Sozlamalar (Settings)</b> → <b>Mobil tarmoqlar (Mobile networks)</b> ga kiring.</li>
+              <li><b>2-qadam:</b> Pastga tushib <b>eSIM dan foydalanish (Use eSIM)</b> tugmasini yoqing.</li>
+              <li><b>3-qadam:</b> <b>eSIM boshqaruvi (Manage eSIM)</b> → <b>eSIM qo‘shish (Add eSIM)</b> ni bosing va QR-kodni skaner qiling.</li>
+              <li><b>4-qadam:</b> Internet uchun shu eSIM'ni tanlang va <b>Data Roaming</b> ni yoqing.</li>
+            </ul>
+            <div class="phone-mockup">
+              <div class="mockup-bar"><span>MIUI / HyperOS (Redmi)</span><span>🟠 Xiaomi</span></div>
+              <div class="mockup-row"><span>1. Settings → Mobile networks</span><span>›</span></div>
+              <div class="mockup-row highlight-step"><span>2. Use eSIM (eSIM'ni yoqish)</span><div class="mockup-toggle"></div></div>
+              <div class="mockup-row highlight-step"><span>3. Manage eSIM → ➕ Add eSIM</span><span>📷</span></div>
+              <div class="mockup-row highlight-step"><span>4. Data Roaming (Rouming)</span><div class="mockup-toggle"></div></div>
+            </div>
+          `
+        },
+        noticeTitle: "📌 Tariflar bo‘yicha muhim eslatma:",
+        noticeList: [
+          "<b>Kunlik limitli tariflar (1 GB, 1.5 GB, 2 GB, 3 GB, 4 GB, 5 GB, 100 GB):</b> Har 24 soat ichida faqat belgilangan limitgacha internet ishlatish mumkin. Ortib qolgan megabaytlar keyingi kunga o‘tmaydi.",
+          "<b>Kunlik cheklovsiz umumiy paketlar (210 GB, 20 GB, 30 GB, 50 GB):</b> Kunlik cheklov yo‘q — butun muddat davomida istalgan kuni xohlagancha gigabayt sarflashingiz mumkin.",
+          "<b>100 GB (10 Mbit/s) tariflari:</b> Tezligi 10 Mbit/s gacha, Telegram, YouTube, xarita va videoqo‘ng‘iroqlar uchun juda qulay va arziydigan tarif."
+        ],
+        tabSa: "🇸🇦 Saudiya (SAR)",
+        tabTr: "🇹🇷 Turkiya (TRY)",
+        countrySa: "Saudiya Arabistoni",
+        countryTr: "Turkiya",
+        orderBtn: "Buyurtma",
+        footer: "Savollar va buyurtmalar uchun:",
+        dayWord: (d) => `${d} kunlik`,
+        totalPrefix: "Jami:",
+        dailyLimit: (gb) => `Kunlik limit: ${gb}`,
+        dailyPerDay: (gb) => `Kunlik limit: ${gb} / kun`,
+        unlimited: "Kunlik cheklovsiz (umumiy paket)",
+        notes: {
+          fast1d: "1 kunlik tezkor internet",
+          full1d: "1 kunlik to‘liq trafik",
+          speed10: "Tezlik: 10 Mbit/s (o‘rtacha ishlatishga zo‘r)",
+          speed10s: "Tezlik: 10 Mbit/s",
+          renew24: (gb) => `Har 24 soatda ${gb} yangilanadi`,
+          week1: "1 haftalik qulay paket",
+          active: "Faol internet foydalanuvchilari uchun",
+          days10: "10 kunlik barqaror aloqa",
+          umrah: "Umra safari uchun qulay tarif",
+          month1: "1 oylik barqaror internet",
+          max210: "Maksimal hajm • Istalgan kuni sarflang",
+          short: "Qisqa safar uchun",
+          opt2w: "2 haftalik optimal paket",
+          video: "Video va qo‘ng‘iroqlar uchun",
+          fullMonth: "Butun oyga umumiy trafik",
+          bigUnlim: "Katta hajmli cheklovsiz paket",
+          unlimPeriod: "Butun muddatga umumiy trafik"
+        },
+        orderMsg: (country, total, days, daily, price) =>
+          `Assalomu alaykum! eSIM buyurtma qilmoqchiman:\n\n🌍 Davlat: ${country}\n📦 Tarif: ${total} (${days})\n📊 Sharti: ${daily}\n💰 Narxi: ${price}`
+      },
+
+      ru: {
+        badge: "⚡ Активация за 1 минуту",
+        title: "🌍 Быстрые тарифы eSIM",
+        subtitle: "Удобный и выгодный интернет за границей без роуминга",
+        guideBtn: "📲 Совместимые телефоны и установка (iPhone / Android / Redmi)",
+        devTabs: {
+          models: "📱 Модели телефонов",
+          iphone: "🍏 Настройка iPhone",
+          android: "🤖 Android / Samsung",
+          redmi: "🟠 Redmi / Xiaomi"
+        },
+        panels: {
+          models: `
+            <h3>🔍 Поддерживает ли ваш телефон eSIM? (Проверка за 10 сек)</h3>
+            <div class="step-list">
+              <li>Наберите комбинацию <b>*#06#</b>. Если на экране появится номер <b>EID</b> (32 цифры) — ваш телефон на 100% поддерживает eSIM!</li>
+            </div>
+            <div class="model-box"><b>🍏 Apple iPhone:</b>iPhone XR, XS, 11, 12, 13, 14, 15, 16 и новее (кроме версий для Китая/Гонконга с 2 физическими SIM).</div>
+            <div class="model-box"><b>🌌 Samsung Galaxy:</b>Серии S20, S21, S22, S23, S24, S25, Note 20, Z Flip / Z Fold, A54, A55, A35 (глобальные/европейские версии).</div>
+            <div class="model-box"><b>🟠 Xiaomi / Redmi / Poco:</b>Redmi Note 11 Pro 5G, Note 12 Pro+, Note 13 Pro/Pro+, Note 14 Pro/Pro+, Xiaomi 12T Pro, 13, 13T, 14, 14T, 15.</div>
+            <div class="model-box"><b>🔵 Google Pixel и другие:</b>Все модели от Pixel 4 до Pixel 9, Honor Magic 4/5/6/7 Pro, Huawei P40 / Mate 40 Pro.</div>
+          `,
+          iphone: `
+            <h3>🍏 Установка eSIM на iPhone (4 шага):</h3>
+            <ul class="step-list">
+              <li><b>Шаг 1:</b> Подключитесь к Wi-Fi и откройте <b>Настройки (Settings)</b>.</li>
+              <li><b>Шаг 2:</b> Перейдите в <b>Сотовая связь (Cellular)</b> → <b>Добавить eSIM (Add eSIM)</b>.</li>
+              <li><b>Шаг 3:</b> Выберите <b>По QR-коду (Use QR Code)</b> и отсканируйте полученный QR-код.</li>
+              <li><b>Шаг 4:</b> По прилёте в страну включите <b>Роуминг данных (Data Roaming)</b> в настройках новой eSIM!</li>
+            </ul>
+            <div class="phone-mockup">
+              <div class="mockup-bar"><span>Меню настроек iOS</span><span>📶 Wi-Fi</span></div>
+              <div class="mockup-row"><span>1. Настройки → Сотовая связь</span><span>›</span></div>
+              <div class="mockup-row highlight-step"><span>2. ➕ Добавить eSIM → По QR-коду</span><span>📷</span></div>
+              <div class="mockup-row highlight-step"><span>3. Роуминг данных (Data Roaming)</span><div class="mockup-toggle"></div></div>
+            </div>
+          `,
+          android: `
+            <h3>🤖 Установка eSIM на Samsung / Android:</h3>
+            <ul class="step-list">
+              <li><b>Шаг 1:</b> Подключитесь к Wi-Fi и откройте <b>Настройки</b> → <b>Подключения (Connections)</b>.</li>
+              <li><b>Шаг 2:</b> Нажмите <b>Диспетчер SIM-карт (SIM Manager)</b> → <b>Добавление eSIM</b>.</li>
+              <li><b>Шаг 3:</b> Выберите <b>Сканировать QR-код</b> и нажмите <b>Добавить</b>.</li>
+              <li><b>Шаг 4:</b> Выберите eSIM для мобильного интернета и включите <b>Роуминг данных</b>.</li>
+            </ul>
+            <div class="phone-mockup">
+              <div class="mockup-bar"><span>Меню Android / Samsung</span><span>⚙️ Settings</span></div>
+              <div class="mockup-row"><span>1. Подключения → Диспетчер SIM</span><span>›</span></div>
+              <div class="mockup-row highlight-step"><span>2. ➕ Добавить eSIM → QR-код</span><span>📷</span></div>
+              <div class="mockup-row highlight-step"><span>3. Мобильные сети → Роуминг данных</span><div class="mockup-toggle"></div></div>
+            </div>
+          `,
+          redmi: `
+            <h3>🟠 Установка eSIM на Redmi / Xiaomi:</h3>
+            <ul class="step-list">
+              <li><b>Шаг 1:</b> Подключитесь к Wi-Fi и зайдите в <b>Настройки</b> → <b>Мобильные сети (Mobile networks)</b>.</li>
+              <li><b>Шаг 2:</b> Включите переключатель <b>Использовать eSIM (Use eSIM)</b>.</li>
+              <li><b>Шаг 3:</b> Откройте <b>Управление eSIM (Manage eSIM)</b> → <b>Добавить eSIM</b> и отсканируйте QR-код.</li>
+              <li><b>Шаг 4:</b> Выберите эту eSIM для интернета и включите <b>Роуминг данных</b>.</li>
+            </ul>
+            <div class="phone-mockup">
+              <div class="mockup-bar"><span>MIUI / HyperOS (Redmi)</span><span>🟠 Xiaomi</span></div>
+              <div class="mockup-row"><span>1. Настройки → Мобильные сети</span><span>›</span></div>
+              <div class="mockup-row highlight-step"><span>2. Использовать eSIM (Use eSIM)</span><div class="mockup-toggle"></div></div>
+              <div class="mockup-row highlight-step"><span>3. Управление eSIM → ➕ Добавить</span><span>📷</span></div>
+              <div class="mockup-row highlight-step"><span>4. Роуминг данных (Data Roaming)</span><div class="mockup-toggle"></div></div>
+            </div>
+          `
+        },
+        noticeTitle: "📌 Важная информация о тарифах:",
+        noticeList: [
+          "<b>Тарифы с дневным лимитом (1 GB, 1.5 GB, 2 GB, 3 GB, 4 GB, 5 GB, 100 GB):</b> Каждые 24 часа доступен указанный объём трафика. Неиспользованные мегабайты на следующий день не переносятся.",
+          "<b>Пакеты без дневного лимита (210 GB, 20 GB, 30 GB, 50 GB):</b> Никаких суточных ограничений — тратьте гигабайты в любой день в течение всего срока действия.",
+          "<b>Тарифы 100 GB (10 Мбит/с):</b> Скорость до 10 Мбит/с — отлично подходит для Telegram, YouTube, карт и видеозвонков."
+        ],
+        tabSa: "🇸🇦 Саудия (SAR)",
+        tabTr: "🇹🇷 Турция (TRY)",
+        countrySa: "Саудовская Аравия",
+        countryTr: "Турция",
+        orderBtn: "Заказать",
+        footer: "По вопросам и заказам:",
+        dayWord: (d) => d === 1 ? "1 день" : (d < 5 ? `${d} дня` : `${d} дней`),
+        totalPrefix: "Всего:",
+        dailyLimit: (gb) => `Дневной лимит: ${gb}`,
+        dailyPerDay: (gb) => `Лимит: ${gb} / день`,
+        unlimited: "Без дневного лимита (общий пакет)",
+        notes: {
+          fast1d: "Быстрый интернет на 1 день",
+          full1d: "Полный трафик на 1 день",
+          speed10: "Скорость: 10 Мбит/с (отлично для соцсетей)",
+          speed10s: "Скорость: 10 Мбит/с",
+          renew24: (gb) => `Обновляется по ${gb} каждые 24 часа`,
+          week1: "Удобный пакет на 1 неделю",
+          active: "Для активных пользователей",
+          days10: "Стабильная связь на 10 дней",
+          umrah: "Удобный тариф для Умры",
+          month1: "Стабильный интернет на 1 месяц",
+          max210: "Максимальный объём • Тратьте когда угодно",
+          short: "Для короткой поездки",
+          opt2w: "Оптимальный пакет на 2 недели",
+          video: "Для видео и звонков",
+          fullMonth: "Общий трафик на весь месяц",
+          bigUnlim: "Большой пакет без дневных лимитов",
+          unlimPeriod: "Общий трафик на весь срок"
+        },
+        orderMsg: (country, total, days, daily, price) =>
+          `Здравствуйте! Хочу заказать eSIM:\n\n🌍 Страна: ${country}\n📦 Тариф: ${total} (${days})\n📊 Условие: ${daily}\n💰 Цена: ${price}`
+      },
+
+      ky: {
+        badge: "⚡ 1 мүнөттө активдешет",
+        title: "🌍 Тез eSIM Тарифтери",
+        subtitle: "Чет өлкөдө роумингсиз ыңгайлуу жана арзан интернет",
+        guideBtn: "📲 Туура келген телефондор жана кошуу (iPhone / Android / Redmi)",
+        devTabs: {
+          models: "📱 Телефон моделдери",
+          iphone: "🍏 iPhone кошуу",
+          android: "🤖 Android / Samsung",
+          redmi: "🟠 Redmi / Xiaomi"
+        },
+        panels: {
+          models: `
+            <h3>🔍 Телефонуңузда eSIM барбы? (10 секундда текшерүү)</h3>
+            <div class="step-list">
+              <li>Чалуу жеринен <b>*#06#</b> териңиз. Экранда <b>EID</b> (32 орундуу сан) чыкса — телефонуңузда eSIM 100% иштейт!</li>
+            </div>
+            <div class="model-box"><b>🍏 Apple iPhone:</b>iPhone XR, XS, 11, 12, 13, 14, 15, 16 жана андан жаңы моделдер (Кытай/Гонконг 2 SIM версияларынан башкасы).</div>
+            <div class="model-box"><b>🌌 Samsung Galaxy:</b>S20, S21, S22, S23, S24, S25 сериялары, Note 20, Z Flip / Z Fold, A54, A55, A35 (Европа/глобал версиялары).</div>
+            <div class="model-box"><b>🟠 Xiaomi / Redmi / Poco:</b>Redmi Note 11 Pro 5G, Note 12 Pro+, Note 13 Pro/Pro+, Note 14 Pro/Pro+, Xiaomi 12T Pro, 13, 13T, 14, 14T, 15.</div>
+            <div class="model-box"><b>🔵 Google Pixel жана башкалар:</b>Pixel 4 төн Pixel 9 га чейинки моделдер, Honor Magic 4/5/6/7 Pro, Huawei P40 / Mate 40 Pro.</div>
+          `,
+          iphone: `
+            <h3>🍏 iPhone'го eSIM кошуу (4 кадам):</h3>
+            <ul class="step-list">
+              <li><b>1-кадам:</b> Телефонду Wi-Fi га туташтырып, <b>Жөндөөлөргө (Settings)</b> кириңиз.</li>
+              <li><b>2-кадам:</b> <b>Уюлдук байланыш (Cellular)</b> → <b>eSIM кошуу (Add eSIM)</b> баскычын басыңыз.</li>
+              <li><b>3-кадам:</b> <b>QR-кодду колдонуу (Use QR Code)</b> тандап, биз жиберген QR-кодду сканерлеңиз.</li>
+              <li><b>4-кадам:</b> Барган өлкөгө жеткенде, жаңы eSIM ичинен <b>Data Roaming</b> күйгүзүп коюңуз!</li>
+            </ul>
+            <div class="phone-mockup">
+              <div class="mockup-bar"><span>iOS Жөндөөлөр көрүнүшү</span><span>📶 Wi-Fi</span></div>
+              <div class="mockup-row"><span>1. Settings → Cellular (Уюлдук байланыш)</span><span>›</span></div>
+              <div class="mockup-row highlight-step"><span>2. ➕ Add eSIM → Use QR Code</span><span>📷</span></div>
+              <div class="mockup-row highlight-step"><span>3. Data Roaming (Роуминг)</span><div class="mockup-toggle"></div></div>
+            </div>
+          `,
+          android: `
+            <h3>🤖 Samsung / Android'ге eSIM кошуу:</h3>
+            <ul class="step-list">
+              <li><b>1-кадам:</b> Wi-Fi га туташып, <b>Жөндөөлөр (Settings)</b> → <b>Туташуулар (Connections)</b> бөлүмүнө кириңиз.</li>
+              <li><b>2-кадам:</b> <b>SIM-карта менеджери (SIM Manager)</b> → <b>eSIM кошуу (Add eSIM)</b> басыңыз.</li>
+              <li><b>3-кадам:</b> <b>QR-кодду сканерлөө</b> аркылуу кодду окуп, <b>Кошуу</b> баскычын басыңыз.</li>
+              <li><b>4-кадам:</b> Мобилдик интернетти жаңы eSIM'ге өткөрүп, <b>Data Roaming</b> күйгүзүңүз.</li>
+            </ul>
+            <div class="phone-mockup">
+              <div class="mockup-bar"><span>Android / Samsung менюсу</span><span>⚙️ Settings</span></div>
+              <div class="mockup-row"><span>1. Connections → SIM Manager</span><span>›</span></div>
+              <div class="mockup-row highlight-step"><span>2. ➕ Add eSIM → Scan QR code</span><span>📷</span></div>
+              <div class="mockup-row highlight-step"><span>3. Mobile Networks → Data Roaming</span><div class="mockup-toggle"></div></div>
+            </div>
+          `,
+          redmi: `
+            <h3>🟠 Redmi / Xiaomi'ге eSIM кошуу:</h3>
+            <ul class="step-list">
+              <li><b>1-кадам:</b> Wi-Fi га туташып, <b>Жөндөөлөр (Settings)</b> → <b>Мобилдик тармактар (Mobile networks)</b> кириңиз.</li>
+              <li><b>2-кадам:</b> Ылдый түшүп <b>eSIM колдонуу (Use eSIM)</b> баскычын күйгүзүңүз.</li>
+              <li><b>3-кадам:</b> <b>eSIM башкаруу (Manage eSIM)</b> → <b>eSIM кошуу (Add eSIM)</b> басып, QR-кодду сканерлеңиз.</li>
+              <li><b>4-кадам:</b> Интернет үчүн ушул eSIM'ди тандап, <b>Data Roaming</b> күйгүзүңүз.</li>
+            </ul>
+            <div class="phone-mockup">
+              <div class="mockup-bar"><span>MIUI / HyperOS (Redmi)</span><span>🟠 Xiaomi</span></div>
+              <div class="mockup-row"><span>1. Settings → Mobile networks</span><span>›</span></div>
+              <div class="mockup-row highlight-step"><span>2. Use eSIM (eSIM күйгүзүү)</span><div class="mockup-toggle"></div></div>
+              <div class="mockup-row highlight-step"><span>3. Manage eSIM → ➕ Add eSIM</span><span>📷</span></div>
+              <div class="mockup-row highlight-step"><span>4. Data Roaming (Роуминг)</span><div class="mockup-toggle"></div></div>
+            </div>
+          `
+        },
+        noticeTitle: "📌 Тарифтер боюнча маанилүү эскертүү:",
+        noticeList: [
+          "<b>Күндүк лимиттик тарифтер (1 GB, 1.5 GB, 2 GB, 3 GB, 4 GB, 5 GB, 100 GB):</b> Ар 24 саатта белгиленген лимиттеги интернет колдонууга болот. Ашып калган мегабайттар кийинки күнгө өтпөйт.",
+          "<b>Күндүк чектөөсүз жалпы пакеттер (210 GB, 20 GB, 30 GB, 50 GB):</b> Күндүк чектөө жок — бүткүл мөөнөт ичинде каалаган күнү каалаганча гигабайт иштетсеңиз болот.",
+          "<b>100 GB (10 Мбит/с) тарифтери:</b> Ылдамдыгы 10 Мбит/с чейин, Telegram, YouTube, карта жана видеочалуулар үчүн абдан ыңгайлуу."
+        ],
+        tabSa: "🇸🇦 Саудия (SAR)",
+        tabTr: "🇹🇷 Түркия (TRY)",
+        countrySa: "Сауд Арабиясы",
+        countryTr: "Түркия",
+        orderBtn: "Буйрутма",
+        footer: "Суроолор жана буйрутмалар үчүн:",
+        dayWord: (d) => `${d} күндүк`,
+        totalPrefix: "Жалпы:",
+        dailyLimit: (gb) => `Күндүк лимит: ${gb}`,
+        dailyPerDay: (gb) => `Күндүк лимит: ${gb} / күн`,
+        unlimited: "Күндүк чектөөсүз (жалпы пакет)",
+        notes: {
+          fast1d: "1 күндүк тез интернет",
+          full1d: "1 күндүк толук трафик",
+          speed10: "Ылдамдык: 10 Мбит/с (орточо колдонууга сонун)",
+          speed10s: "Ылдамдык: 10 Мбит/с",
+          renew24: (gb) => `Ар 24 саатта ${gb} жаңыланат`,
+          week1: "1 жумалык ыңгайлуу пакет",
+          active: "Активдүү колдонуучулар үчүн",
+          days10: "10 күндүк туруктуу байланыш",
+          umrah: "Умра сапары үчүн ыңгайлуу тариф",
+          month1: "1 айлык туруктуу интернет",
+          max210: "Максималдуу көлөм • Каалаган күнү сарптаңыз",
+          short: "Кыска сапар үчүн",
+          opt2w: "2 жумалык оптималдуу пакет",
+          video: "Видео жана чалуулар үчүн",
+          fullMonth: "Бүт айга жалпы трафик",
+          bigUnlim: "Чоң көлөмдөгү чектөөсүз пакет",
+          unlimPeriod: "Бүткүл мөөнөткө жалпы трафик"
+        },
+        orderMsg: (country, total, days, daily, price) =>
+          `Саламатсызбы! eSIM буйрутма кылгым келет:\n\n🌍 Өлкө: ${country}\n📦 Тариф: ${total} (${days})\n📊 Шарты: ${daily}\n💰 Баасы: ${price}`
+      },
+
+      tr: {
+        badge: "⚡ 1 dakikada aktif olur",
+        title: "🌍 Hızlı eSIM Tarifeleri",
+        subtitle: "Yurt dışında dolaşım ücreti olmadan hızlı ve uygun internet",
+        guideBtn: "📲 Uyumlu telefonlar ve kurulum (iPhone / Android / Redmi)",
+        devTabs: {
+          models: "📱 Uyumlu telefonlar",
+          iphone: "🍏 iPhone kurulumu",
+          android: "🤖 Android / Samsung",
+          redmi: "🟠 Redmi / Xiaomi"
+        },
+        panels: {
+          models: `
+            <h3>🔍 Telefonunuzda eSIM var mı? (10 saniyede kontrol edin)</h3>
+            <div class="step-list">
+              <li>Arama ekranından <b>*#06#</b> tuşlayın. Ekranda <b>EID</b> (32 haneli numara) çıkıyorsa telefonunuz eSIM'i %100 destekler!</li>
+            </div>
+            <div class="model-box"><b>🍏 Apple iPhone:</b>iPhone XR, XS, 11, 12, 13, 14, 15, 16 ve üzeri tüm modeller (Çin/Hong Kong çift fiziksel SIM modelleri hariç).</div>
+            <div class="model-box"><b>🌌 Samsung Galaxy:</b>S20, S21, S22, S23, S24, S25 serileri, Note 20, Z Flip / Z Fold, A54, A55, A35 (Avrupa/Global sürümler).</div>
+            <div class="model-box"><b>🟠 Xiaomi / Redmi / Poco:</b>Redmi Note 11 Pro 5G, Note 12 Pro+, Note 13 Pro/Pro+, Note 14 Pro/Pro+, Xiaomi 12T Pro, 13, 13T, 14, 14T, 15.</div>
+            <div class="model-box"><b>🔵 Google Pixel ve diğerleri:</b>Pixel 4'ten Pixel 9'a kadar tüm modeller, Honor Magic 4/5/6/7 Pro, Huawei P40 / Mate 40 Pro.</div>
+          `,
+          iphone: `
+            <h3>🍏 iPhone'a eSIM Kurulumu (4 Adım):</h3>
+            <ul class="step-list">
+              <li><b>1. Adım:</b> Wi-Fi ağına bağlanın ve <b>Ayarlar (Settings)</b> menüsünü açın.</li>
+              <li><b>2. Adım:</b> <b>Hücresel (Cellular)</b> → <b>eSIM Ekle (Add eSIM)</b> seçeneğine dokunun.</li>
+              <li><b>3. Adım:</b> <b>QR Kodu Kullan (Use QR Code)</b> seçip gönderdiğimiz QR kodu okutun.</li>
+              <li><b>4. Adım:</b> Gideceğiniz ülkeye vardığınızda yeni eSIM ayarından <b>Veri Dolaşımı (Data Roaming)</b> seçeneğini açın!</li>
+            </ul>
+            <div class="phone-mockup">
+              <div class="mockup-bar"><span>iOS Ayarlar Görünümü</span><span>📶 Wi-Fi</span></div>
+              <div class="mockup-row"><span>1. Ayarlar → Hücresel (Cellular)</span><span>›</span></div>
+              <div class="mockup-row highlight-step"><span>2. ➕ eSIM Ekle → QR Kodu Kullan</span><span>📷</span></div>
+              <div class="mockup-row highlight-step"><span>3. Veri Dolaşımı (Data Roaming)</span><div class="mockup-toggle"></div></div>
+            </div>
+          `,
+          android: `
+            <h3>🤖 Samsung / Android'e eSIM Kurulumu:</h3>
+            <ul class="step-list">
+              <li><b>1. Adım:</b> Wi-Fi ağına bağlanın ve <b>Ayarlar</b> → <b>Bağlantılar (Connections)</b> bölümüne girin.</li>
+              <li><b>2. Adım:</b> <b>SIM Yöneticisi (SIM Manager)</b> → <b>eSIM Ekle (Add eSIM)</b> dokunun.</li>
+              <li><b>3. Adım:</b> <b>QR kodunu tara</b> ile kodu okutun ve <b>Ekle</b> butonuna basın.</li>
+              <li><b>4. Adım:</b> Mobil veriyi yeni eSIM'e geçirin ve <b>Veri Dolaşımı (Data Roaming)</b> açın.</li>
+            </ul>
+            <div class="phone-mockup">
+              <div class="mockup-bar"><span>Android / Samsung Menüsü</span><span>⚙️ Settings</span></div>
+              <div class="mockup-row"><span>1. Bağlantılar → SIM Yöneticisi</span><span>›</span></div>
+              <div class="mockup-row highlight-step"><span>2. ➕ eSIM Ekle → QR kodunu tara</span><span>📷</span></div>
+              <div class="mockup-row highlight-step"><span>3. Mobil Ağlar → Veri Dolaşımı</span><div class="mockup-toggle"></div></div>
+            </div>
+          `,
+          redmi: `
+            <h3>🟠 Redmi / Xiaomi'ye eSIM Kurulumu:</h3>
+            <ul class="step-list">
+              <li><b>1. Adım:</b> Wi-Fi'a bağlanın ve <b>Ayarlar</b> → <b>Mobil ağlar (Mobile networks)</b> menüsüne girin.</li>
+              <li><b>2. Adım:</b> Aşağı kaydırıp <b>eSIM kullan (Use eSIM)</b> anahtarını açın.</li>
+              <li><b>3. Adım:</b> <b>eSIM yönetimi (Manage eSIM)</b> → <b>eSIM ekle (Add eSIM)</b> dokunun ve QR kodu tarayın.</li>
+              <li><b>4. Adım:</b> İnternet için bu eSIM'i seçin ve <b>Veri dolaşımı (Data Roaming)</b> açın.</li>
+            </ul>
+            <div class="phone-mockup">
+              <div class="mockup-bar"><span>MIUI / HyperOS (Redmi)</span><span>🟠 Xiaomi</span></div>
+              <div class="mockup-row"><span>1. Ayarlar → Mobil ağlar</span><span>›</span></div>
+              <div class="mockup-row highlight-step"><span>2. eSIM kullan (Use eSIM)</span><div class="mockup-toggle"></div></div>
+              <div class="mockup-row highlight-step"><span>3. eSIM yönetimi → ➕ eSIM ekle</span><span>📷</span></div>
+              <div class="mockup-row highlight-step"><span>4. Veri dolaşımı (Data Roaming)</span><div class="mockup-toggle"></div></div>
+            </div>
+          `
+        },
+        noticeTitle: "📌 Tarifeler Hakkında Önemli Not:",
+        noticeList: [
+          "<b>Günlük limitli tarifeler (1 GB, 1.5 GB, 2 GB, 3 GB, 4 GB, 5 GB, 100 GB):</b> Her 24 saatte belirlenen limite kadar internet kullanabilirsiniz. Artan megabaytlar ertesi güne devretmez.",
+          "<b>Günlük limitsiz genel paketler (210 GB, 20 GB, 30 GB, 50 GB):</b> Günlük sınır yoktur — geçerlilik süresi boyunca istediğiniz gün dilediğiniz kadar gigabayt kullanabilirsiniz.",
+          "<b>100 GB (10 Mbit/s) tarifeleri:</b> Hız 10 Mbit/s ile sınırlıdır; Telegram, YouTube, haritalar ve görüntülü aramalar için çok uygundur."
+        ],
+        tabSa: "🇸🇦 Suudi Arabistan (SAR)",
+        tabTr: "🇹🇷 Türkiye (TRY)",
+        countrySa: "Suudi Arabistan",
+        countryTr: "Türkiye",
+        orderBtn: "Sipariş Ver",
+        footer: "Sorular ve siparişler için:",
+        dayWord: (d) => `${d} günlük`,
+        totalPrefix: "Toplam:",
+        dailyLimit: (gb) => `Günlük limit: ${gb}`,
+        dailyPerDay: (gb) => `Günlük limit: ${gb} / gün`,
+        unlimited: "Günlük limitsiz (genel paket)",
+        notes: {
+          fast1d: "1 günlük hızlı internet",
+          full1d: "1 günlük tam trafik",
+          speed10: "Hız: 10 Mbit/s (günlük kullanım için harika)",
+          speed10s: "Hız: 10 Mbit/s",
+          renew24: (gb) => `Her 24 saatte ${gb} yenilenir`,
+          week1: "1 haftalık uygun paket",
+          active: "Aktif internet kullanıcıları için",
+          days10: "10 günlük kesintisiz bağlantı",
+          umrah: "Umre ziyareti için uygun tarife",
+          month1: "1 aylık kesintisiz internet",
+          max210: "Maksimum hacim • İstediğiniz gün harcayın",
+          short: "Kısa seyahat için",
+          opt2w: "2 haftalık ideal paket",
+          video: "Video ve aramalar için",
+          fullMonth: "Tüm ay için genel trafik",
+          bigUnlim: "Büyük hacimli limitsiz paket",
+          unlimPeriod: "Tüm süre boyunca genel trafik"
+        },
+        orderMsg: (country, total, days, daily, price) =>
+          `Merhaba! eSIM sipariş vermek istiyorum:\n\n🌍 Ülke: ${country}\n📦 Tarife: ${total} (${days})\n📊 Koşul: ${daily}\n💰 Fiyat: ${price}`
+      }
+    };
+
+    const rawPlans = {
+      sa: [
+        { d: 1, total: "500 MB", type: "limit", val: "500 MB", noteKey: "fast1d", price: "1,5 SAR" },
+        { d: 1, total: "3 GB", type: "limit", val: "3 GB", noteKey: "full1d", price: "9 SAR" },
+        { d: 1, total: "100 GB", type: "limit", val: "100 GB", noteKey: "speed10", price: "18 SAR", highlight: true },
+        { d: 3, total: "3 GB", type: "perday", val: "1 GB", noteKey: "renew24", price: "12 SAR" },
+        { d: 3, total: "4,5 GB", type: "perday", val: "1.5 GB", noteKey: "renew24", price: "14 SAR" },
+        { d: 5, total: "7,5 GB", type: "perday", val: "1.5 GB", noteKey: "renew24", price: "21 SAR" },
+        { d: 5, total: "10 GB", type: "perday", val: "2 GB", noteKey: "renew24", price: "30 SAR" },
+        { d: 7, total: "10,5 GB", type: "perday", val: "1.5 GB", noteKey: "week1", price: "27 SAR" },
+        { d: 7, total: "14 GB", type: "perday", val: "2 GB", noteKey: "active", price: "41 SAR" },
+        { d: 10, total: "15 GB", type: "perday", val: "1.5 GB", noteKey: "days10", price: "34 SAR" },
+        { d: 15, total: "22,5 GB", type: "perday", val: "1.5 GB", noteKey: "umrah", price: "45 SAR" },
+        { d: 30, total: "45 GB", type: "perday", val: "1.5 GB", noteKey: "month1", price: "72 SAR", highlight: true },
+        { d: 30, total: "210 GB", type: "unlim", val: "", noteKey: "max210", price: "122 SAR", highlight: true }
+      ],
+      tr: [
+        { d: 1, total: "500 MB", type: "limit", val: "500 MB", noteKey: "short", price: "15 TRY" },
+        { d: 1, total: "3 GB", type: "limit", val: "3 GB", noteKey: "fast1d", price: "50 TRY" },
+        { d: 1, total: "100 GB", type: "limit", val: "100 GB", noteKey: "speed10", price: "70 TRY", highlight: true },
+        { d: 3, total: "9 GB", type: "perday", val: "3 GB", noteKey: "renew24", price: "90 TRY" },
+        { d: 3, total: "15 GB", type: "perday", val: "5 GB", noteKey: "renew24", price: "150 TRY" },
+        { d: 3, total: "300 GB", type: "perday", val: "100 GB", noteKey: "speed10s", price: "170 TRY", highlight: true },
+        { d: 5, total: "15 GB", type: "perday", val: "3 GB", noteKey: "renew24", price: "140 TRY" },
+        { d: 5, total: "20 GB", type: "perday", val: "4 GB", noteKey: "renew24", price: "190 TRY" },
+        { d: 5, total: "500 GB", type: "perday", val: "100 GB", noteKey: "speed10s", price: "250 TRY", highlight: true },
+        { d: 7, total: "7 GB", type: "perday", val: "1 GB", noteKey: "week1", price: "90 TRY" },
+        { d: 7, total: "21 GB", type: "perday", val: "3 GB", noteKey: "renew24", price: "190 TRY" },
+        { d: 7, total: "20 GB", type: "unlim", val: "", noteKey: "unlimPeriod", price: "200 TRY", highlight: true },
+        { d: 7, total: "700 GB", type: "perday", val: "100 GB", noteKey: "speed10s", price: "330 TRY", highlight: true },
+        { d: 14, total: "14 GB", type: "perday", val: "1 GB", noteKey: "opt2w", price: "150 TRY" },
+        { d: 14, total: "28 GB", type: "perday", val: "2 GB", noteKey: "video", price: "240 TRY" },
+        { d: 15, total: "20 GB", type: "unlim", val: "", noteKey: "unlimPeriod", price: "210 TRY", highlight: true },
+        { d: 15, total: "30 GB", type: "unlim", val: "", noteKey: "unlimPeriod", price: "285 TRY", highlight: true },
+        { d: 15, total: "45 GB", type: "perday", val: "3 GB", noteKey: "renew24", price: "380 TRY" },
+        { d: 30, total: "30 GB", type: "perday", val: "1 GB", noteKey: "month1", price: "270 TRY" },
+        { d: 30, total: "60 GB", type: "perday", val: "2 GB", noteKey: "renew24", price: "430 TRY" },
+        { d: 30, total: "30 GB", type: "unlim", val: "", noteKey: "fullMonth", price: "290 TRY", highlight: true },
+        { d: 30, total: "50 GB", type: "unlim", val: "", noteKey: "bigUnlim", price: "520 TRY", highlight: true }
+      ]
+    };
+
+    function setLang(lang) {
+      currentLang = lang;
+      localStorage.setItem('esim_lang', lang);
+
+      ['uz', 'ru', 'ky', 'tr'].forEach(l => {
+        document.getElementById('lang-' + l).classList.toggle('active', l === lang);
+      });
+
+      const t = translations[lang];
+      document.getElementById('ui-badge').textContent = t.badge;
+      document.getElementById('ui-title').textContent = t.title;
+      document.getElementById('ui-subtitle').textContent = t.subtitle;
+      document.getElementById('ui-guide-btn').textContent = t.guideBtn;
+
+      document.getElementById('dev-tab-models').textContent = t.devTabs.models;
+      document.getElementById('dev-tab-iphone').textContent = t.devTabs.iphone;
+      document.getElementById('dev-tab-android').textContent = t.devTabs.android;
+      document.getElementById('dev-tab-redmi').textContent = t.devTabs.redmi;
+
+      document.getElementById('panel-models').innerHTML = t.panels.models;
+      document.getElementById('panel-iphone').innerHTML = t.panels.iphone;
+      document.getElementById('panel-android').innerHTML = t.panels.android;
+      document.getElementById('panel-redmi').innerHTML = t.panels.redmi;
+
+      document.getElementById('ui-notice-title').textContent = t.noticeTitle;
+      document.getElementById('ui-notice-list').innerHTML = t.noticeList.map(item => `<li>${item}</li>`).join('');
+
+      document.getElementById('tab-sa').textContent = t.tabSa;
+      document.getElementById('tab-tr').textContent = t.tabTr;
+      document.getElementById('ui-footer').textContent = t.footer;
+
+      renderPlans();
+    }
 
     function toggleGuide() {
-      const btn = document.getElementById('guideToggleBtn');
-      const drawer = document.getElementById('guideDrawer');
-      btn.classList.toggle('open');
-      drawer.classList.toggle('open');
+      document.getElementById('guideToggleBtn').classList.toggle('open');
+      document.getElementById('guideDrawer').classList.toggle('open');
     }
 
     function switchDevice(devKey, btn) {
@@ -598,46 +1084,6 @@
       document.getElementById('panel-' + devKey).classList.add('active');
     }
 
-    const plansData = {
-      sa: [
-        { days: "1 kunlik", total: "Jami: 500 MB", daily: "Kunlik limit: 500 MB", note: "1 kunlik tezkor internet", price: "1,5 SAR" },
-        { days: "1 kunlik", total: "Jami: 3 GB", daily: "Kunlik limit: 3 GB", note: "1 kunlik to‘liq trafik", price: "9 SAR" },
-        { days: "1 kunlik", total: "Jami: 100 GB", daily: "Kunlik limit: 100 GB", note: "Tezlik: 10 Mbit/s (o‘rtacha ishlatishga zo‘r)", price: "18 SAR", highlight: true },
-        { days: "3 kunlik", total: "Jami: 3 GB", daily: "Kunlik limit: 1 GB / kun", note: "Har 24 soatda 1 GB yangilanadi", price: "12 SAR" },
-        { days: "3 kunlik", total: "Jami: 4,5 GB", daily: "Kunlik limit: 1.5 GB / kun", note: "Har 24 soatda 1.5 GB yangilanadi", price: "14 SAR" },
-        { days: "5 kunlik", total: "Jami: 7,5 GB", daily: "Kunlik limit: 1.5 GB / kun", note: "Har 24 soatda 1.5 GB yangilanadi", price: "21 SAR" },
-        { days: "5 kunlik", total: "Jami: 10 GB", daily: "Kunlik limit: 2 GB / kun", note: "Har 24 soatda 2 GB yangilanadi", price: "30 SAR" },
-        { days: "7 kunlik", total: "Jami: 10,5 GB", daily: "Kunlik limit: 1.5 GB / kun", note: "1 haftalik qulay paket", price: "27 SAR" },
-        { days: "7 kunlik", total: "Jami: 14 GB", daily: "Kunlik limit: 2 GB / kun", note: "Faol internet foydalanuvchilari uchun", price: "41 SAR" },
-        { days: "10 kunlik", total: "Jami: 15 GB", daily: "Kunlik limit: 1.5 GB / kun", note: "10 kunlik barqaror aloqa", price: "34 SAR" },
-        { days: "15 kunlik", total: "Jami: 22,5 GB", daily: "Kunlik limit: 1.5 GB / kun", note: "Umra safari uchun qulay tarif", price: "45 SAR" },
-        { days: "30 kunlik", total: "Jami: 45 GB", daily: "Kunlik limit: 1.5 GB / kun", note: "1 oylik barqaror internet", price: "72 SAR", highlight: true },
-        { days: "30 kunlik", total: "Jami: 210 GB", daily: "Kunlik cheklovsiz (umumiy paket)", note: "Maksimal hajm • Istalgan kuni sarflang", price: "122 SAR", highlight: true }
-      ],
-      tr: [
-        { days: "1 kunlik", total: "Jami: 500 MB", daily: "Kunlik limit: 500 MB", note: "Qisqa safar uchun", price: "15 TRY" },
-        { days: "1 kunlik", total: "Jami: 3 GB", daily: "Kunlik limit: 3 GB", note: "1 kunlik tezkor trafik", price: "50 TRY" },
-        { days: "1 kunlik", total: "Jami: 100 GB", daily: "Kunlik limit: 100 GB", note: "Tezlik: 10 Mbit/s (o‘rtacha ishlatishga zo‘r)", price: "70 TRY", highlight: true },
-        { days: "3 kunlik", total: "Jami: 9 GB", daily: "Kunlik limit: 3 GB / kun", note: "Har 24 soatda 3 GB yangilanadi", price: "90 TRY" },
-        { days: "3 kunlik", total: "Jami: 15 GB", daily: "Kunlik limit: 5 GB / kun", note: "Har 24 soatda 5 GB yangilanadi", price: "150 TRY" },
-        { days: "3 kunlik", total: "Jami: 300 GB", daily: "Kunlik limit: 100 GB / kun", note: "Tezlik: 10 Mbit/s", price: "170 TRY", highlight: true },
-        { days: "5 kunlik", total: "Jami: 15 GB", daily: "Kunlik limit: 3 GB / kun", note: "Har 24 soatda 3 GB yangilanadi", price: "140 TRY" },
-        { days: "5 kunlik", total: "Jami: 500 GB", daily: "Kunlik limit: 100 GB / kun", note: "Tezlik: 10 Mbit/s", price: "250 TRY", highlight: true },
-        { days: "7 kunlik", total: "Jami: 7 GB", daily: "Kunlik limit: 1 GB / kun", note: "1 haftalik qulay tarif", price: "90 TRY" },
-        { days: "7 kunlik", total: "Jami: 21 GB", daily: "Kunlik limit: 3 GB / kun", note: "Har 24 soatda 3 GB yangilanadi", price: "190 TRY" },
-        { days: "7 kunlik", total: "Jami: 700 GB", daily: "Kunlik limit: 100 GB / kun", note: "Tezlik: 10 Mbit/s", price: "330 TRY", highlight: true },
-        { days: "14 kunlik", total: "Jami: 14 GB", daily: "Kunlik limit: 1 GB / kun", note: "2 haftalik optimal paket", price: "150 TRY" },
-        { days: "14 kunlik", total: "Jami: 28 GB", daily: "Kunlik limit: 2 GB / kun", note: "Video va qo‘ng‘iroqlar uchun", price: "240 TRY" },
-        { days: "15 kunlik", total: "Jami: 45 GB", daily: "Kunlik limit: 3 GB / kun", note: "Har 24 soatda 3 GB yangilanadi", price: "380 TRY" },
-        { days: "30 kunlik", total: "Jami: 30 GB", daily: "Kunlik limit: 1 GB / kun", note: "1 oylik qulay internet", price: "270 TRY" },
-        { days: "30 kunlik", total: "Jami: 60 GB", daily: "Kunlik limit: 2 GB / kun", note: "Har 24 soatda 2 GB yangilanadi", price: "430 TRY" },
-        { days: "30 kunlik", total: "Jami: 30 GB", daily: "Kunlik cheklovsiz (umumiy paket)", note: "Butun oyga umumiy trafik", price: "290 TRY", highlight: true },
-        { days: "30 kunlik", total: "Jami: 50 GB", daily: "Kunlik cheklovsiz (umumiy paket)", note: "Katta hajmli cheklovsiz paket", price: "520 TRY", highlight: true }
-      ]
-    };
-
-    let currentCountry = 'sa';
-
     function switchCountry(country) {
       currentCountry = country;
       document.getElementById('tab-sa').classList.toggle('active', country === 'sa');
@@ -645,10 +1091,15 @@
       renderPlans();
     }
 
-    function orderPlan(countryName, plan) {
-      const cleanTotal = plan.total.replace("Jami: ", "");
-      const text = `Assalomu alaykum! eSIM buyurtma qilmoqchiman:\n\n🌍 Davlat: ${countryName}\n📦 Tarif: ${cleanTotal} (${plan.days})\n📊 Sharti: ${plan.daily}\n💰 Narxi: ${plan.price}`;
-      const url = `https://t.me/${ADMIN_USERNAME}?text=${encodeURIComponent(text)}`;
+    function orderPlan(idx) {
+      const t = translations[currentLang];
+      const item = rawPlans[currentCountry][idx];
+      const countryName = currentCountry === 'sa' ? t.countrySa : t.countryTr;
+      const daysText = t.dayWord(item.d);
+      const dailyText = item.type === 'limit' ? t.dailyLimit(item.val) : (item.type === 'perday' ? t.dailyPerDay(item.val) : t.unlimited);
+
+      const msg = t.orderMsg(countryName, item.total, daysText, dailyText, item.price);
+      const url = `https://t.me/${ADMIN_USERNAME}?text=${encodeURIComponent(msg)}`;
       if (tg && tg.openTelegramLink) {
         tg.openTelegramLink(url);
       } else {
@@ -657,31 +1108,38 @@
     }
 
     function renderPlans() {
+      const t = translations[currentLang];
       const container = document.getElementById('plans-container');
-      const list = plansData[currentCountry];
-      const countryLabel = currentCountry === 'sa' ? 'Saudiya Arabistoni' : 'Turkiya';
+      const list = rawPlans[currentCountry];
 
-      container.innerHTML = list.map((plan) => `
-        <div class="plan-card ${plan.highlight ? 'highlight' : ''}">
-          <div class="card-top">
-            <span class="duration-pill">⏳ ${plan.days}</span>
-            <span class="price-tag">${plan.price}</span>
-          </div>
-          <div class="card-middle">
-            <div class="data-info">
-              <div class="total-gb">${plan.total}</div>
-              <div class="daily-badge">${plan.daily}</div>
-              <div class="sub-note">${plan.note}</div>
+      container.innerHTML = list.map((item, idx) => {
+        const daysText = t.dayWord(item.d);
+        const totalText = `${t.totalPrefix} ${item.total}`;
+        const dailyText = item.type === 'limit' ? t.dailyLimit(item.val) : (item.type === 'perday' ? t.dailyPerDay(item.val) : t.unlimited);
+        const noteText = typeof t.notes[item.noteKey] === 'function' ? t.notes[item.noteKey](item.val) : t.notes[item.noteKey];
+
+        return `
+          <div class="plan-card ${item.highlight ? 'highlight' : ''}">
+            <div class="card-top">
+              <span class="duration-pill">⏳ ${daysText}</span>
+              <span class="price-tag">${item.price}</span>
             </div>
-            <button class="order-btn" onclick='orderPlan("${countryLabel}", ${JSON.stringify(plan)})'>
-              Buyurtma
-            </button>
+            <div class="card-middle">
+              <div class="data-info">
+                <div class="total-gb">${totalText}</div>
+                <div class="daily-badge">${dailyText}</div>
+                <div class="sub-note">${noteText}</div>
+              </div>
+              <button class="order-btn" onclick="orderPlan(${idx})">
+                ${t.orderBtn}
+              </button>
+            </div>
           </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
-    renderPlans();
+    setLang(currentLang);
   </script>
 </body>
 </html>
