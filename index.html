@@ -760,10 +760,28 @@
             USD: 1,
             SAR: 3.75,
             AED: 3.67,
-            TRY: 35.5,
-            UZS: 12950,
+            TRY: 51.84,
+            UZS: 12290,
             KGS: 87.5
         };
+
+        async function fetchLiveRates() {
+            try {
+                const res = await fetch("https://open.er-api.com/v6/latest/USD");
+                const data = await res.json();
+                if (data && data.result === "success" && data.rates) {
+                    if (data.rates.SAR) rates.SAR = data.rates.SAR;
+                    if (data.rates.AED) rates.AED = data.rates.AED;
+                    if (data.rates.TRY) rates.TRY = data.rates.TRY;
+                    if (data.rates.UZS) rates.UZS = data.rates.UZS;
+                    if (data.rates.KGS) rates.KGS = data.rates.KGS;
+                    render();
+                    if (selectedPlan) updateModalUI();
+                }
+            } catch (e) {
+                console.warn("Live rate fetch failed, using fallback rates");
+            }
+        }
 
         const i18n = {
             uz: {
@@ -1501,6 +1519,7 @@
         });
 
         render();
+        fetchLiveRates();
     </script>
 </body>
 </html>
