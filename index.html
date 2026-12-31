@@ -1,1346 +1,640 @@
 <!DOCTYPE html>
-<html lang="uz" dir="ltr">
+<html lang="uz">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>eSIM | Abbas — Travel Internet</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <style>
-    :root {
-      --bg: #050811;
-      --surface: #0c1324;
-      --surface-2: #131d36;
-      --border: rgba(56, 189, 248, 0.18);
-      --primary: #2563eb;
-      --primary-light: #38bdf8;
-      --accent: #06b6d4;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --success: #10b981;
-      --gold: #f59e0b;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      background: radial-gradient(circle at top, #0d1b3e 0%, var(--bg) 52%);
-      color: var(--text);
-      padding: 14px 14px 44px;
-      min-height: 100vh;
-    }
-
-    .container {
-      max-width: 520px;
-      margin: 0 auto;
-    }
-
-    /* Header */
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-logo {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
-      background: linear-gradient(135deg, #1d4ed8, #06b6d4);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 14px;
-      color: #fff;
-      box-shadow: 0 6px 18px rgba(6, 182, 212, 0.3);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-    }
-
-    .brand-title {
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: -0.3px;
-    }
-
-    .brand-sub {
-      font-size: 12px;
-      color: var(--primary-light);
-      font-weight: 600;
-    }
-
-    /* Language Pills */
-    .lang-pills {
-      display: flex;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 3px;
-      gap: 2px;
-    }
-
-    .lang-btn {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 5px 8px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    .lang-btn.active {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    /* Hero Card */
-    .hero-card {
-      background: linear-gradient(145deg, rgba(29, 78, 216, 0.22), rgba(12, 19, 36, 0.95));
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      border-radius: 18px;
-      padding: 14px;
-      margin-bottom: 14px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
-    }
-
-    .trust-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .trust-pill {
-      background: rgba(5, 8, 17, 0.65);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      color: #e2e8f0;
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 999px;
-    }
-
-    .guide-cta {
-      width: 100%;
-      background: linear-gradient(90deg, #2563eb, #0284c7);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 13px;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
-    }
-
-    .guide-cta:active {
-      transform: scale(0.985);
-    }
-
-    .guide-cta-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-align: start;
-    }
-
-    .guide-cta-title {
-      font-size: 13.5px;
-      font-weight: 800;
-    }
-
-    .guide-cta-sub {
-      font-size: 11px;
-      color: #bae6fd;
-      margin-top: 1px;
-    }
-
-    .guide-arrow {
-      background: rgba(255, 255, 255, 0.2);
-      padding: 5px 10px;
-      border-radius: 8px;
-      font-size: 11.5px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    /* Currency Bar */
-    .currency-section {
-      margin-bottom: 14px;
-    }
-
-    .section-label {
-      font-size: 11.5px;
-      color: var(--muted);
-      font-weight: 700;
-      margin-bottom: 6px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .currency-bar {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 5px;
-      background: var(--surface);
-      padding: 5px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-    }
-
-    .curr-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--muted);
-      padding: 8px 4px;
-      border-radius: 10px;
-      font-size: 11.5px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      transition: all 0.15s;
-    }
-
-    .curr-btn span.sub {
-      font-size: 9.5px;
-      font-weight: 600;
-      opacity: 0.8;
-    }
-
-    .curr-btn.active {
-      background: linear-gradient(135deg, #1d4ed8, #0284c7);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
-    }
-
-    /* Country Tabs */
-    .country-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .country-btn {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      color: var(--muted);
-      padding: 12px;
-      border-radius: 14px;
-      font-size: 14.5px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: all 0.2s;
-    }
-
-    .country-btn.active {
-      background: var(--surface-2);
-      border-color: var(--primary-light);
-      color: #fff;
-      box-shadow: 0 4px 16px rgba(56, 189, 248, 0.18);
-    }
-
-    /* Day Filters */
-    .filters {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 8px;
-      scrollbar-width: none;
-    }
-    .filters::-webkit-scrollbar { display: none; }
-
-    .filter-chip {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-
-    .filter-chip.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-
-    /* Tariff Cards */
-    .cards-list {
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .card.highlight {
-      border-color: rgba(56, 189, 248, 0.55);
-      background: linear-gradient(145deg, #0f1b36, #0a1428);
-    }
-
-    .card-left {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .card-badges {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 7px;
-    }
-
-    /* Prominent Days Pill */
-    .days-pill {
-      background: linear-gradient(90deg, #0284c7, #2563eb);
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 900;
-      padding: 4px 10px;
-      border-radius: 8px;
-      letter-spacing: 0.3px;
-      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.35);
-    }
-
-    .hot-pill {
-      background: rgba(245, 158, 11, 0.18);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      color: #fbbf24;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 8px;
-    }
-
-    .data-amount {
-      font-size: 19px;
-      font-weight: 900;
-      color: #ffffff;
-      margin-bottom: 4px;
-      letter-spacing: -0.3px;
-    }
-
-    .limit-desc {
-      font-size: 12px;
-      color: #cbd5e1;
-      line-height: 1.4;
-      background: rgba(255, 255, 255, 0.04);
-      padding: 5px 8px;
-      border-radius: 8px;
-      border-inline-start: 2.5px solid var(--primary-light);
-    }
-
-    .bulk-tag {
-      font-size: 11px;
-      color: var(--success);
-      font-weight: 700;
-      margin-top: 6px;
-    }
-
-    .card-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 8px;
-      min-width: 108px;
-    }
-
-    .price-box {
-      text-align: end;
-    }
-
-    .price-main {
-      font-size: 17px;
-      font-weight: 900;
-      color: var(--primary-light);
-    }
-
-    .price-sub {
-      font-size: 10.5px;
-      color: var(--muted);
-      margin-top: 1px;
-    }
-
-    .order-btn {
-      background: linear-gradient(90deg, #2563eb, #0284c7);
-      color: #fff;
-      border: none;
-      padding: 9px 14px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      width: 100%;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
-    }
-
-    .order-btn:active {
-      transform: scale(0.97);
-    }
-
-    /* Footnote */
-    .footnote {
-      margin-top: 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px;
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.55;
-    }
-
-    /* Modals */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.85);
-      backdrop-filter: blur(5px);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 100;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-sheet {
-      background: #0c1324;
-      border-top: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 22px 22px 0 0;
-      width: 100%;
-      max-width: 520px;
-      padding: 18px 16px 28px;
-      max-height: 90vh;
-      overflow-y: auto;
-      animation: slideUp 0.22s ease-out;
-    }
-
-    @keyframes slideUp {
-      from { transform: translateY(45px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .modal-title {
-      font-size: 17px;
-      font-weight: 800;
-    }
-
-    .close-btn {
-      background: #1e293b;
-      border: none;
-      color: #e2e8f0;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      font-size: 17px;
-      cursor: pointer;
-    }
-
-    .guide-block {
-      background: var(--surface-2);
-      border: 1px solid rgba(56, 189, 248, 0.16);
-      border-radius: 14px;
-      padding: 13px;
-      margin-bottom: 10px;
-    }
-
-    .guide-block h4 {
-      font-size: 14px;
-      color: var(--primary-light);
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .guide-block p, .guide-block li {
-      font-size: 12.5px;
-      color: #e2e8f0;
-      line-height: 1.5;
-    }
-
-    .guide-block ul {
-      padding-inline-start: 18px;
-      margin-top: 4px;
-    }
-
-    .guide-block li {
-      margin-bottom: 4px;
-    }
-
-    .ussd-box {
-      background: rgba(6, 182, 212, 0.14);
-      border: 1px dashed var(--primary-light);
-      border-radius: 10px;
-      padding: 8px 10px;
-      margin-top: 8px;
-      font-size: 12px;
-      color: #bae6fd;
-      font-weight: 600;
-    }
-
-    /* Order Modal */
-    .order-card {
-      background: var(--surface-2);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .qty-box {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #050811;
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-    }
-
-    .qty-controls {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .qty-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      border: none;
-      background: var(--primary);
-      color: #fff;
-      font-size: 20px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .qty-num {
-      font-size: 19px;
-      font-weight: 900;
-      min-width: 26px;
-      text-align: center;
-    }
-
-    .dual-price-card {
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.18), rgba(6, 182, 212, 0.12));
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      border-radius: 14px;
-      padding: 13px 14px;
-      margin-bottom: 14px;
-    }
-
-    .dual-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 4px 0;
-    }
-
-    .confirm-btn {
-      width: 100%;
-      background: linear-gradient(90deg, #2563eb, #06b6d4);
-      color: #fff;
-      border: none;
-      padding: 15px;
-      border-radius: 13px;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>eSIM | Abbas — Arzon eSIM Tariflari</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        :root {
+            --bg-color: #0b1120;
+            --card-bg: #151f32;
+            --card-border: #23334d;
+            --primary: #3b82f6;
+            --primary-glow: rgba(59, 130, 246, 0.25);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --badge-daily: #0ea5e9;
+            --badge-total: #10b981;
+            --badge-warn: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding: 16px;
+            padding-bottom: 90px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 16px;
+        }
+        .header h1 {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            color: #fff;
+        }
+        .header p {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* Currency Selector */
+        .currency-bar {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            margin-bottom: 14px;
+            scrollbar-width: none;
+        }
+        .currency-bar::-webkit-scrollbar { display: none; }
+
+        .curr-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-muted);
+            padding: 7px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+        .curr-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #fff;
+            box-shadow: 0 0 12px var(--primary-glow);
+        }
+
+        /* Country Tabs */
+        .country-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .country-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+            padding: 11px 8px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+        }
+        .country-btn.full-width {
+            grid-column: span 2;
+        }
+        .country-btn span.sub {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+        .country-btn.active {
+            background: linear-gradient(145deg, #1d355e, #152542);
+            border-color: var(--primary);
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+        .country-btn.active span.sub {
+            color: #93c5fd;
+        }
+
+        /* Info Banner */
+        .info-banner {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 12px;
+            font-size: 12.5px;
+            line-height: 1.45;
+            color: #cbd5e1;
+        }
+        .info-banner strong {
+            color: #60a5fa;
+        }
+
+        /* Tips Box (Kunlik limit & 100GB eslatmasi) */
+        .tips-box {
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+            font-size: 11.5px;
+            color: #94a3b8;
+            line-height: 1.45;
+        }
+        .tips-box div + div {
+            margin-top: 5px;
+            padding-top: 5px;
+            border-top: 1px dashed #1e293b;
+        }
+        .tips-box b {
+            color: #e2e8f0;
+        }
+
+        /* Duration Filter */
+        .filter-row {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            margin-bottom: 14px;
+            scrollbar-width: none;
+        }
+        .filter-row::-webkit-scrollbar { display: none; }
+
+        .day-chip {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-muted);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .day-chip.active {
+            background: #e2e8f0;
+            color: #0f172a;
+            border-color: #e2e8f0;
+        }
+
+        /* Plan Cards */
+        .plans-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .plan-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 14px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.15s, border-color 0.2s;
+        }
+        .plan-card:active {
+            transform: scale(0.98);
+        }
+
+        .plan-left {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .plan-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .plan-days {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 2px 7px;
+            border-radius: 6px;
+            font-size: 12px;
+            color: #cbd5e1;
+        }
+
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        .badge {
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+        .badge-daily {
+            background: rgba(14, 165, 233, 0.15);
+            color: #38bdf8;
+        }
+        .badge-total {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+        }
+        .badge-warn {
+            background: rgba(245, 158, 11, 0.15);
+            color: #fbbf24;
+        }
+
+        .plan-right {
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 6px;
+        }
+        .plan-price {
+            font-size: 17px;
+            font-weight: 800;
+            color: #60a5fa;
+        }
+        .buy-btn {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* Other Countries Box */
+        .other-box {
+            background: var(--card-bg);
+            border: 1px dashed #3b82f6;
+            border-radius: 14px;
+            padding: 18px;
+            text-align: center;
+            margin-top: 6px;
+        }
+        .other-box h3 {
+            font-size: 16px;
+            margin-bottom: 6px;
+            color: #fff;
+        }
+        .other-box p {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+            line-height: 1.4;
+        }
+        .contact-btn {
+            display: inline-block;
+            background: var(--primary);
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 700;
+        }
+
+        /* Footer */
+        .footer-note {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+        .footer-note a {
+            color: #60a5fa;
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
 </head>
 <body>
-  <div class="container">
-    <!-- Top Bar -->
-    <div class="top-bar">
-      <div class="brand">
-        <div class="brand-logo">eSIM</div>
-        <div>
-          <div class="brand-title">eSIM | Abbas</div>
-          <div class="brand-sub">@esim_sa</div>
-        </div>
-      </div>
 
-      <div class="lang-pills">
-        <button class="lang-btn active" data-lang="uz" onclick="setLang('uz')">UZ</button>
-        <button class="lang-btn" data-lang="ru" onclick="setLang('ru')">RU</button>
-        <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
-        <button class="lang-btn" data-lang="ar" onclick="setLang('ar')">AR</button>
-      </div>
+    <div class="header">
+        <h1>🌐 eSIM | Abbas</h1>
+        <p>Tezkor ulanish • SIM-kartasiz internet • Boshqa davlatlar ham bor</p>
     </div>
 
-    <!-- Hero & Guide CTA -->
-    <div class="hero-card">
-      <div class="trust-row">
-        <span class="trust-pill" id="badgeFast">⚡ Tezda faollashadi</span>
-        <span class="trust-pill" id="badgeTrust">🛂 Pasportsiz • Vizasiz • Ishonchli</span>
-      </div>
-
-      <button class="guide-cta" onclick="openGuide()">
-        <div class="guide-cta-left">
-          <span style="font-size: 22px;">📱</span>
-          <div>
-            <div class="guide-cta-title" id="guideBtnTitle">eSIM nima, qaysi telefonlarga tushadi?</div>
-            <div class="guide-cta-sub" id="guideBtnSub">Tekshirish usuli va ulanish qo‘llanmasi</div>
-          </div>
-        </div>
-        <span class="guide-arrow" id="guideBtnArrow">Batafsil →</span>
-      </button>
+    <!-- Valyuta tanlash -->
+    <div class="currency-bar" id="currencyBar">
+        <button class="curr-btn active" data-curr="SAR">🇸🇦 SAR</button>
+        <button class="curr-btn" data-curr="AED">🇦🇪 AED</button>
+        <button class="curr-btn" data-curr="TRY">🇹🇷 TRY</button>
+        <button class="curr-btn" data-curr="USD">🇺🇸 USD ($)</button>
+        <button class="curr-btn" data-curr="UZS">🇺🇿 UZS</button>
+        <button class="curr-btn" data-curr="KGS">🇰🇬 KGS (Som)</button>
     </div>
 
-    <!-- Clear Currency Switcher -->
-    <div class="currency-section">
-      <div class="section-label">
-        <span id="currLabel">💱 Narxlar valyutasini tanlang:</span>
-        <span id="rateInfo" style="color: #38bdf8; font-size: 11px;"></span>
-      </div>
-      <div class="currency-bar">
-        <button class="curr-btn active" data-curr="ORIGINAL" onclick="setCurrency('ORIGINAL')">
-          <span id="currOrigTop">Asl narx</span>
-          <span class="sub" id="currOrigSub">TRY / SAR</span>
+    <!-- Davlat / Yo'nalish tanlash -->
+    <div class="country-tabs" id="countryTabs">
+        <button class="country-btn active" data-cat="saudi">
+            <div>🇸🇦 Saudiya Arabistoni</div>
+            <span class="sub">Umra va Haj uchun</span>
         </button>
-        <button class="curr-btn" data-curr="SAR" onclick="setCurrency('SAR')">
-          <span>﷼ SAR</span>
-          <span class="sub">Riyal</span>
+        <button class="country-btn" data-cat="dubai">
+            <div>🇦🇪 Dubay (BAA)</div>
+            <span class="sub">Sayohat va biznes</span>
         </button>
-        <button class="curr-btn" data-curr="UZS" onclick="setCurrency('UZS')">
-          <span>UZS</span>
-          <span class="sub">So‘m</span>
+        <button class="country-btn" data-cat="turkey">
+            <div>🇹🇷 Turkiya</div>
+            <span class="sub">Istanbul va barcha shaharlar</span>
         </button>
-        <button class="curr-btn" data-curr="USD" onclick="setCurrency('USD')">
-          <span>$ USD</span>
-          <span class="sub">Dollar</span>
+        <button class="country-btn" data-cat="other">
+            <div>🌍 Boshqa davlatlar</div>
+            <span class="sub">Misr, Yevropa, Osiyo...</span>
         </button>
-        <button class="curr-btn" data-curr="TRY" onclick="setCurrency('TRY')">
-          <span>₺ TRY</span>
-          <span class="sub">Lira</span>
+        <button class="country-btn full-width" data-cat="combo">
+            <div>🇦🇪🇸🇦🇶🇦 BAA + Saudiya + Qatar — 3 tasi 1 da</div>
+            <span class="sub">Bitta eSIM — uchala davlatga kirganda avtomatik ishlaydi</span>
         </button>
-      </div>
     </div>
 
-    <!-- Country Tabs -->
-    <div class="country-tabs">
-      <button class="country-btn active" id="tabTR" onclick="setCountry('TR')">🇹🇷 Turkiya</button>
-      <button class="country-btn" id="tabSA" onclick="setCountry('SA')">🇸🇦 Saudiya</button>
+    <!-- Dinamik tushuntirish banneri -->
+    <div class="info-banner" id="infoBanner"></div>
+
+    <!-- Foydali eslatma (Kunlik limit & 100 GB) -->
+    <div class="tips-box">
+        <div>📌 <b>Kunlik limitlar:</b> Har 24 soatda yangilanadi, ishlatilmagan qoldiq keyingi kunga o'tmaydi. <b>Cheklovsiz</b> paketlarda esa jami trafikni istalgancha sarflaysiz.</div>
+        <div>💡 <b>100 GB (10 Mbit/s):</b> Oddiy foydalanish (Telegram, WhatsApp, YouTube, xarita) uchun bemalol yetadi.</div>
     </div>
 
-    <!-- Day Filters -->
-    <div class="filters" id="dayFilters"></div>
-
-    <!-- Plans List -->
-    <div class="cards-list" id="plansContainer"></div>
-
-    <!-- Footnote -->
-    <div class="footnote" id="footnoteText"></div>
-  </div>
-
-  <!-- Full eSIM Guide Modal -->
-  <div class="modal-backdrop" id="guideModal" onclick="closeModalOnBackdrop(event, 'guideModal')">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <div class="modal-title" id="guideModalTitle">📱 eSIM haqida to‘liq ma'lumot</div>
-        <button class="close-btn" onclick="closeModal('guideModal')">✕</button>
-      </div>
-      <div id="guideModalBody"></div>
+    <!-- Kunlar bo'yicha filtr -->
+    <div class="filter-row" id="dayFilters">
+        <button class="day-chip active" data-day="all">Barchasi</button>
+        <button class="day-chip" data-day="1">1 kun</button>
+        <button class="day-chip" data-day="3">3 kun</button>
+        <button class="day-chip" data-day="5">5 kun</button>
+        <button class="day-chip" data-day="7">7 kun</button>
+        <button class="day-chip" data-day="10">10 kun</button>
+        <button class="day-chip" data-day="15">15 kun</button>
+        <button class="day-chip" data-day="30">30 kun</button>
     </div>
-  </div>
 
-  <!-- Order Modal -->
-  <div class="modal-backdrop" id="orderModal" onclick="closeModalOnBackdrop(event, 'orderModal')">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <div class="modal-title" id="orderModalTitle">🛒 Buyurtma berish</div>
-        <button class="close-btn" onclick="closeModal('orderModal')">✕</button>
-      </div>
+    <!-- Tariflar ro'yxati -->
+    <div class="plans-grid" id="plansList"></div>
 
-      <div class="order-card">
-        <div style="font-size:12px; color:#38bdf8; font-weight:700; margin-bottom:4px;" id="orderCountryLabel"></div>
-        <div style="font-size:18px; font-weight:900; color:#fff;" id="orderPlanTitle"></div>
-        <div style="font-size:12.5px; color:#cbd5e1; margin-top:5px;" id="orderPlanNote"></div>
-      </div>
-
-      <div class="qty-box">
-        <div>
-          <div style="font-weight:800; font-size:14px;" id="qtyLabel">Nechta buyurtma qilasiz?</div>
-          <div style="font-size:11.5px; color:#94a3b8;" id="qtySubLabel">Soni bo‘yicha jami summa hisoblanadi</div>
-        </div>
-        <div class="qty-controls">
-          <button class="qty-btn" onclick="changeQty(-1)">−</button>
-          <span class="qty-num" id="qtyValue">1</span>
-          <button class="qty-btn" onclick="changeQty(1)">+</button>
-        </div>
-      </div>
-
-      <div class="dual-price-card">
-        <div class="dual-row">
-          <span style="font-size:13px; color:#cbd5e1;" id="sarTotalLabel">🇸🇦 Saudiya riyalida (SAR):</span>
-          <span style="font-size:17px; font-weight:900; color:#38bdf8;" id="totalSarDisplay"></span>
-        </div>
-        <div class="dual-row">
-          <span style="font-size:13px; color:#cbd5e1;" id="uzsTotalLabel">🇺🇿 O‘zbek so‘mida (UZS):</span>
-          <span style="font-size:17px; font-weight:900; color:#10b981;" id="totalUzsDisplay"></span>
-        </div>
-        <div class="dual-row" id="origExtraRow" style="display:none; border-top: 1px solid rgba(255,255,255,0.08); margin-top:4px; padding-top:6px;">
-          <span style="font-size:12px; color:#94a3b8;" id="origTotalLabel">🇹🇷 Asl narxi (TRY):</span>
-          <span style="font-size:14px; font-weight:800; color:#fbbf24;" id="totalOrigDisplay"></span>
-        </div>
-      </div>
-
-      <button class="confirm-btn" id="confirmOrderBtn" onclick="submitOrder()">Adminga buyurtma yuborish (@esim_sa) →</button>
+    <div class="footer-note">
+        🤖 Bot: <a href="https://t.me/eSIM_arzonbot" target="_blank">@eSIM_arzonbot</a> &nbsp;|&nbsp; 👤 Admin: <a href="https://t.me/esim_Sa" target="_blank">@esim_Sa</a><br>
+        Boshqa davlatlar uchun ham tariflarimiz mavjud!
     </div>
-  </div>
 
-  <script>
-    const tg = window.Telegram?.WebApp;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-    }
-
-    // Exchange rates relative to 1 USD (updated live via API)
-    let ratesFromUSD = {
-      USD: 1,
-      SAR: 3.75,
-      TRY: 36.2,
-      UZS: 12950
-    };
-
-    async function fetchLiveRates() {
-      try {
-        const res = await fetch('https://open.er-api.com/v6/latest/USD');
-        const data = await res.json();
-        if (data && data.rates) {
-          ratesFromUSD.SAR = data.rates.SAR || ratesFromUSD.SAR;
-          ratesFromUSD.TRY = data.rates.TRY || ratesFromUSD.TRY;
-          ratesFromUSD.UZS = data.rates.UZS || ratesFromUSD.UZS;
-          renderPlans();
-          if (selectedPlan) updateOrderModalUI();
-        }
-      } catch (e) {
-        // Fallback rates remain active if offline
-      }
-    }
-
-    const plansData = {
-      TR: [
-        { id: 'tr1', days: 1, data: '500 MB', noteKey: 'total', price: 15, currency: 'TRY' },
-        { id: 'tr2', days: 1, data: '100 GB', noteKey: 'speed10', price: 85, currency: 'TRY', hot: true },
-        { id: 'tr3', days: 3, data: '10 GB', noteKey: 'noDailyLimit', price: 110, currency: 'TRY' },
-        { id: 'tr4', days: 3, data: '15 GB', noteKey: 'daily5', price: 160, currency: 'TRY' },
-        { id: 'tr5', days: 3, data: '300 GB', noteKey: 'daily100_10m', price: 170, currency: 'TRY', hot: true },
-        { id: 'tr6', days: 5, data: '10 GB', noteKey: 'noDailyLimit', price: 120, currency: 'TRY' },
-        { id: 'tr7', days: 5, data: '20 GB', noteKey: 'noDailyLimit', price: 205, currency: 'TRY' },
-        { id: 'tr8', days: 7, data: '10 GB', noteKey: 'noDailyLimit', price: 130, currency: 'TRY' },
-        { id: 'tr9', days: 7, data: '20 GB', noteKey: 'noDailyLimit', price: 210, currency: 'TRY' },
-        { id: 'tr10', days: 7, data: '30 GB', noteKey: 'noDailyLimit', price: 280, currency: 'TRY' },
-        { id: 'tr11', days: 10, data: '10 GB', noteKey: 'noDailyLimit', price: 140, currency: 'TRY' },
-        { id: 'tr12', days: 10, data: '20 GB', noteKey: 'noDailyLimit', price: 225, currency: 'TRY' },
-        { id: 'tr13', days: 10, data: '30 GB', noteKey: 'daily3', price: 280, currency: 'TRY' },
-        { id: 'tr14', days: 14, data: '14 GB', noteKey: 'daily1', price: 200, currency: 'TRY' },
-        { id: 'tr15', days: 14, data: '28 GB', noteKey: 'daily2', price: 280, currency: 'TRY' },
-        { id: 'tr16', days: 15, data: '10 GB', noteKey: 'noDailyLimit', price: 180, currency: 'TRY' },
-        { id: 'tr17', days: 15, data: '20 GB', noteKey: 'noDailyLimit', price: 280, currency: 'TRY' },
-        { id: 'tr18', days: 15, data: '30 GB', noteKey: 'noDailyLimit', price: 340, currency: 'TRY' },
-        { id: 'tr19', days: 20, data: '50 GB', noteKey: 'noDailyLimit', price: 560, currency: 'TRY' },
-        { id: 'tr20', days: 30, data: '30 GB', noteKey: 'daily1', price: 320, currency: 'TRY' },
-        { id: 'tr21', days: 30, data: '60 GB', noteKey: 'daily2', price: 480, currency: 'TRY' },
-        { id: 'tr22', days: 30, data: '90 GB', noteKey: 'daily3', price: 750, currency: 'TRY' },
-        { id: 'tr23', days: 30, data: '10 GB', noteKey: 'noDailyLimit', price: 200, currency: 'TRY' },
-        { id: 'tr24', days: 30, data: '20 GB', noteKey: 'noDailyLimit', price: 280, currency: 'TRY' },
-        { id: 'tr25', days: 30, data: '30 GB', noteKey: 'noDailyLimit', price: 370, currency: 'TRY' },
-        { id: 'tr26', days: 30, data: '50 GB', noteKey: 'noDailyLimit', price: 600, currency: 'TRY' }
-      ],
-      SA: [
-        { id: 'sa1', days: 1, data: '500 MB', noteKey: 'total', price: 1.5, bulkPrice: 1.2, bulkMin: 5, currency: 'SAR' },
-        { id: 'sa2', days: 1, data: '3 GB', noteKey: 'total', price: 9, currency: 'SAR' },
-        { id: 'sa3', days: 1, data: '100 GB', noteKey: 'speed10', price: 18, currency: 'SAR', hot: true },
-        { id: 'sa4', days: 3, data: '3 GB', noteKey: 'daily1', price: 13, currency: 'SAR' },
-        { id: 'sa5', days: 3, data: '4.5 GB', noteKey: 'daily1_5', price: 15, currency: 'SAR' },
-        { id: 'sa6', days: 5, data: '7.5 GB', noteKey: 'daily1_5', price: 22, currency: 'SAR' },
-        { id: 'sa7', days: 5, data: '10 GB', noteKey: 'daily2', price: 31, currency: 'SAR' },
-        { id: 'sa8', days: 7, data: '10.5 GB', noteKey: 'daily1_5', price: 28, currency: 'SAR' },
-        { id: 'sa9', days: 7, data: '14 GB', noteKey: 'daily2', price: 42, currency: 'SAR' },
-        { id: 'sa10', days: 10, data: '15 GB', noteKey: 'daily1_5', price: 35, currency: 'SAR' },
-        { id: 'sa11', days: 15, data: '22.5 GB', noteKey: 'daily1_5', price: 46, currency: 'SAR' },
-        { id: 'sa12', days: 30, data: '45 GB', noteKey: 'daily1_5', price: 72, currency: 'SAR', hot: true },
-        { id: 'sa13', days: 30, data: '210 GB', noteKey: 'noDailyLimit', price: 122, currency: 'SAR', hot: true }
-      ]
-    };
-
-    const i18n = {
-      uz: {
-        dir: 'ltr',
-        badgeFast: '⚡ Tezda faollashadi',
-        badgeTrust: '🛂 Pasportsiz • Vizasiz • Ishonchli',
-        guideBtnTitle: 'eSIM nima va qaysi telefonlarga tushadi?',
-        guideBtnSub: 'Qo‘llaydigan modellar va ulanish yo‘llari',
-        guideBtnArrow: 'Qo‘llanma →',
-        currLabel: '💱 Valyutani tanlang:',
-        currOrigTop: 'Asl narx',
-        tabTR: '🇹🇷 Turkiya',
-        tabSA: '🇸🇦 Saudiya',
-        allDays: 'Barcha muddat',
-        dayBadge: (d) => `📅 ${d} KUN`,
-        dayFilter: (d) => `${d} kun`,
-        popular: '🔥 Ommabop',
-        orderBtn: 'Buyurtma',
-        bulkHint: (p) => `5+ dona olinsa: ${p} / dona`,
-        notes: {
-          total: 'Jami trafik — muddat tugaguncha istalgan payt ishlating',
-          speed10: '10 Mbit/s tezlikda (ijtimoiy tarmoq va video uchun qulay)',
-          noDailyLimit: 'Kunlik cheklov yo‘q — barcha GBni xohlagancha ishlating',
-          daily1: 'Har kuni 1 GB dan beriladi (ishlatilmagani ertasi kunga o‘tmaydi)',
-          daily1_5: 'Har kuni 1.5 GB dan beriladi (ishlatilmagani ertasi kunga o‘tmaydi)',
-          daily2: 'Har kuni 2 GB dan beriladi (ishlatilmagani ertasi kunga o‘tmaydi)',
-          daily3: 'Har kuni 3 GB dan beriladi (ishlatilmagani ertasi kunga o‘tmaydi)',
-          daily5: 'Har kuni 5 GB dan beriladi (ishlatilmagani ertasi kunga o‘tmaydi)',
-          daily100_10m: 'Har kuni 100 GB dan • 10 Mbit/s tezlikda'
-        },
-        footnote: '💡 <b>Muhim eslatma:</b> "Har kuni 1 GB / 1.5 GB / 2 GB" tariflarida trafik har 24 soatda yangilanadi, qolgan megabaytlar keyingi kunga o‘tmaydi. Barcha eSIM paketlar faqat internet uchun.',
-        guideTitle: '📱 eSIM haqida to‘liq qo‘llanma',
-        guideBlocks: [
-          {
-            title: '1. eSIM nima va nima uchun qulay?',
-            list: [
-              'eSIM — bu telefon ichiga o‘rnatilgan raqamli SIM-karta. Plastik karta olib qo‘yish shart emas.',
-              'O‘zingizning asosiy raqamingiz (SMS va qo‘ng‘iroqlar uchun) yoniq turadi, internet esa eSIM orqali arzon ishlaydi.',
-              'Pasport yoki viza talab qilinmaydi — buyurtmadan so‘ng darhol yuboriladi.'
-            ]
-          },
-          {
-            title: '2. Qaysi telefonlar eSIM qo‘llaydi?',
-            list: [
-              '<b>iPhone:</b> iPhone XS, XR, 11, 12, 13, 14, 15, 16 va barcha Pro/Pro Max modellar (Xitoy/GonKong uchun chiqqan 2 ta fizik SIM-kartali iPhone’lardan tashqari).',
-              '<b>Samsung:</b> Galaxy S20, S21, S22, S23, S24, S25 seriyalari, Z Flip / Z Fold va Note 20.',
-              '<b>Google Pixel:</b> Pixel 4 va undan yangi barcha modellar.',
-              '<b>Xiaomi / Honor / Huawei:</b> Xiaomi 12T Pro, 13, 13 Pro, 14, Redmi Note 13 Pro+, Honor Magic 4/5/6 Pro.'
-            ],
-            ussd: '🔍 Aniq tekshirish: Telefoningizda *#06# tering — ekranda "EID" raqami chiqsa, telefoningiz 100% eSIM qo‘llaydi!'
-          },
-          {
-            title: '3. Ulanish yo‘llari (2 xil usul)',
-            list: [
-              '<b>1-usul (QR-kod orqali):</b> Sozlamalar → Uyali aloqa (Cellular / SIM) → «eSIM qo‘shish» tugmasini bosing va biz yuborgan QR-kodni skaner qiling.',
-              '<b>2-usul (Qo‘lda kiritish):</b> Agar QR-kodni skaner qilib bo‘lmasa, «Tafsilotlarni qo‘lda kiritish»ni tanlab, biz bergan SM-DP+ manzil va kodni nusxalab joylashtirasiz.',
-              '<b>Muhim:</b> Manzilga yetib borgach, eSIM sozlamasidan <b>Data Roaming</b> (Ma’lumotlar roumingi) tugmasini yoqing — internet tezda ishlaydi!'
-            ]
-          }
-        ],
-        orderTitle: '🛒 Buyurtmani tasdiqlash',
-        qtyLabel: 'Nechta eSIM buyurtma qilasiz?',
-        qtySub: 'O‘zingiz va hamrohlaringiz uchun sonini tanlang',
-        sarTotalLabel: '🇸🇦 Saudiya riyalida (SAR):',
-        uzsTotalLabel: '🇺🇿 O‘zbek so‘mida (UZS):',
-        origTotalLabel: '🇹🇷 Asl narxi (TRY):',
-        confirmBtn: 'Adminga buyurtma yuborish (@esim_sa) →',
-        countryNames: { TR: '🇹🇷 Turkiya eSIM', SA: '🇸🇦 Saudiya Arabistoni eSIM' }
-      },
-      ru: {
-        dir: 'ltr',
-        badgeFast: '⚡ Быстрая активация',
-        badgeTrust: '🛂 Без паспорта • Без визы • Надёжно',
-        guideBtnTitle: 'Что такое eSIM и какие телефоны поддерживают?',
-        guideBtnSub: 'Список моделей и способы подключения',
-        guideBtnArrow: 'Инструкция →',
-        currLabel: '💱 Выберите валюту:',
-        currOrigTop: 'Исходная',
-        tabTR: '🇹🇷 Турция',
-        tabSA: '🇸🇦 Саудовская Аравия',
-        allDays: 'Все сроки',
-        dayBadge: (d) => `📅 ${d} ДН.`,
-        dayFilter: (d) => `${d} дн.`,
-        popular: '🔥 Хит',
-        orderBtn: 'Заказать',
-        bulkHint: (p) => `От 5 шт.: ${p} / шт.`,
-        notes: {
-          total: 'Весь объём — используйте в любое время до конца срока',
-          speed10: 'Скорость до 10 Мбит/с (подходит для соцсетей и видео)',
-          noDailyLimit: 'Без суточного лимита — расходуйте весь объём свободно',
-          daily1: 'По 1 ГБ каждый день (остаток на следующий день не переносится)',
-          daily1_5: 'По 1.5 ГБ каждый день (остаток на следующий день не переносится)',
-          daily2: 'По 2 ГБ каждый день (остаток на следующий день не переносится)',
-          daily3: 'По 3 ГБ каждый день (остаток на следующий день не переносится)',
-          daily5: 'По 5 ГБ каждый день (остаток на следующий день не переносится)',
-          daily100_10m: 'По 100 ГБ в день • скорость 10 Мбит/с'
-        },
-        footnote: '💡 <b>Важно:</b> В тарифах с ежедневным лимитом трафик обновляется каждые 24 часа, неиспользованный остаток сгорает. Пакеты предназначены только для интернета.',
-        guideTitle: '📱 Полное руководство по eSIM',
-        guideBlocks: [
-          {
-            title: '1. Что такое eSIM и в чём плюсы?',
-            list: [
-              'eSIM — встроенная цифровая SIM-карта. Вынимать физическую SIM не нужно.',
-              'Ваш основной номер остаётся на связи для звонков и SMS, а интернет работает через eSIM.',
-              'Оформление без паспорта и визы — отправка сразу после заказа.'
-            ]
-          },
-          {
-            title: '2. Какие телефоны поддерживают eSIM?',
-            list: [
-              '<b>iPhone:</b> XS, XR, 11, 12, 13, 14, 15, 16 и все Pro/Pro Max (кроме версий для Китая/Гонконга на 2 физические SIM).',
-              '<b>Samsung:</b> Galaxy S20, S21, S22, S23, S24, S25, Z Flip / Z Fold, Note 20.',
-              '<b>Google Pixel:</b> Pixel 4 и новее.',
-              '<b>Xiaomi / Honor:</b> Xiaomi 12T Pro, 13, 13 Pro, 14, Redmi Note 13 Pro+, Honor Magic 4/5/6 Pro.'
-            ],
-            ussd: '🔍 Быстрая проверка: наберите *#06# — если в списке есть строка "EID", телефон поддерживает eSIM!'
-          },
-          {
-            title: '3. Способы подключения',
-            list: [
-              '<b>По QR-коду:</b> Настройки → Сотовая связь (SIM) → «Добавить eSIM» и отсканируйте QR-код.',
-              '<b>Вручную:</b> Выберите «Ввести данные вручную» и вставьте адрес SM-DP+ и код активации.',
-              '<b>Важно:</b> По прилёте включите «Роуминг данных» (Data Roaming) для eSIM.'
-            ]
-          }
-        ],
-        orderTitle: '🛒 Оформление заказа',
-        qtyLabel: 'Сколько eSIM заказать?',
-        qtySub: 'Выберите количество для себя и близких',
-        sarTotalLabel: '🇸🇦 В саудовских риялах (SAR):',
-        uzsTotalLabel: '🇺🇿 В узбекских сумах (UZS):',
-        origTotalLabel: '🇹🇷 Исходная цена (TRY):',
-        confirmBtn: 'Отправить заказ админу (@esim_sa) →',
-        countryNames: { TR: '🇹🇷 eSIM Турция', SA: '🇸🇦 eSIM Саудовская Аравия' }
-      },
-      en: {
-        dir: 'ltr',
-        badgeFast: '⚡ Fast Activation',
-        badgeTrust: '🛂 No Passport • No Visa • Reliable',
-        guideBtnTitle: 'What is eSIM & compatible phones?',
-        guideBtnSub: 'Supported devices & setup instructions',
-        guideBtnArrow: 'Guide →',
-        currLabel: '💱 Choose display currency:',
-        currOrigTop: 'Original',
-        tabTR: '🇹🇷 Turkey',
-        tabSA: '🇸🇦 Saudi Arabia',
-        allDays: 'All days',
-        dayBadge: (d) => `📅 ${d} DAYS`,
-        dayFilter: (d) => `${d}d`,
-        popular: '🔥 Popular',
-        orderBtn: 'Order',
-        bulkHint: (p) => `5+ units: ${p} each`,
-        notes: {
-          total: 'Total data — use anytime before expiration',
-          speed10: 'Up to 10 Mbps speed (great for social media & video)',
-          noDailyLimit: 'No daily cap — use all your data freely anytime',
-          daily1: '1 GB refreshed daily (unused data does not roll over)',
-          daily1_5: '1.5 GB refreshed daily (unused data does not roll over)',
-          daily2: '2 GB refreshed daily (unused data does not roll over)',
-          daily3: '3 GB refreshed daily (unused data does not roll over)',
-          daily5: '5 GB refreshed daily (unused data does not roll over)',
-          daily100_10m: '100 GB daily • up to 10 Mbps'
-        },
-        footnote: '💡 <b>Note:</b> Daily allowance plans reset every 24 hours with no rollover. All eSIM packages are data-only.',
-        guideTitle: '📱 Complete eSIM Guide',
-        guideBlocks: [
-          {
-            title: '1. What is eSIM?',
-            list: [
-              'A built-in digital SIM card. Keep your physical SIM active for calls/SMS while using eSIM for affordable travel data.',
-              'No passport or visa required — delivered instantly after order.'
-            ]
-          },
-          {
-            title: '2. Compatible Phones',
-            list: [
-              '<b>iPhone:</b> XS, XR, 11, 12, 13, 14, 15, 16 series (excluding China/HK dual physical SIM models).',
-              '<b>Samsung:</b> Galaxy S20–S25 series, Z Flip / Z Fold, Note 20.',
-              '<b>Google Pixel:</b> Pixel 4 and newer.',
-              '<b>Xiaomi / Honor:</b> Xiaomi 12T Pro, 13, 14, Redmi Note 13 Pro+, Honor Magic 4/5/6 Pro.'
-            ],
-            ussd: '🔍 Quick Check: Dial *#06# — if you see an "EID" number, your phone supports eSIM!'
-          },
-          {
-            title: '3. How to Install',
-            list: [
-              '<b>QR Code:</b> Settings → Cellular / SIM → Add eSIM → Scan QR code.',
-              '<b>Manual Entry:</b> Choose "Enter Details Manually" and paste the SM-DP+ address & activation code.',
-              '<b>Important:</b> Turn ON <b>Data Roaming</b> for your eSIM upon arrival.'
-            ]
-          }
-        ],
-        orderTitle: '🛒 Confirm Order',
-        qtyLabel: 'How many eSIMs do you need?',
-        qtySub: 'Select quantity for yourself or your group',
-        sarTotalLabel: '🇸🇦 In Saudi Riyals (SAR):',
-        uzsTotalLabel: '🇺🇿 In Uzbek Sums (UZS):',
-        origTotalLabel: '🇹🇷 Original Price (TRY):',
-        confirmBtn: 'Send Order to Admin (@esim_sa) →',
-        countryNames: { TR: '🇹🇷 Turkey eSIM', SA: '🇸🇦 Saudi Arabia eSIM' }
-      },
-      ar: {
-        dir: 'rtl',
-        badgeFast: '⚡ تفعيل سريع',
-        badgeTrust: '🛂 بدون جواز سفر • بدون تأشيرة • موثوق',
-        guideBtnTitle: 'ما هي eSIM والهواتف المدعومة؟',
-        guideBtnSub: 'الأجهزة المتوافقة وطريقة التفعيل',
-        guideBtnArrow: 'الشرح ←',
-        currLabel: '💱 اختر عملة العرض:',
-        currOrigTop: 'الأصلي',
-        tabTR: '🇹🇷 تركيا',
-        tabSA: '🇸🇦 السعودية',
-        allDays: 'الكل',
-        dayBadge: (d) => `📅 ${d} يوم`,
-        dayFilter: (d) => `${d} يوم`,
-        popular: '🔥 الأكثر طلباً',
-        orderBtn: 'اطلب الآن',
-        bulkHint: (p) => `عند طلب 5+ شرائح: ${p} للواحدة`,
-        notes: {
-          total: 'إجمالي البيانات — استخدمها في أي وقت خلال المدة',
-          speed10: 'بسرعة 10 ميجابت/ثانية (مناسبة للتواصل والفيديو)',
-          noDailyLimit: 'بدون حد يومي — استخدم كامل الباقة بحرية',
-          daily1: '1 جيجا تتجدد يومياً (المتبقي لا يترحل لليوم التالي)',
-          daily1_5: '1.5 جيجا تتجدد يومياً (المتبقي لا يترحل لليوم التالي)',
-          daily2: '2 جيجا تتجدد يومياً (المتبقي لا يترحل لليوم التالي)',
-          daily3: '3 جيجا تتجدد يومياً (المتبقي لا يترحل لليوم التالي)',
-          daily5: '5 جيجا تتجدد يومياً (المتبقي لا يترحل لليوم التالي)',
-          daily100_10m: '100 جيجا يومياً • بسرعة 10 ميجابت'
-        },
-        footnote: '💡 <b>ملاحظة:</b> في الباقات اليومية يتجدد الرصيد كل 24 ساعة ولا يترحل المتبقي. جميع الباقات للإنترنت فقط.',
-        guideTitle: '📱 الدليل الشامل لشريحة eSIM',
-        guideBlocks: [
-          {
-            title: '1. ما هي شريحة eSIM؟',
-            list: [
-              'شريحة إلكترونية مدمجة في هاتفك دون الحاجة لإخراج شريحتك الأساسية.',
-              'بدون جواز سفر أو تأشيرة — تصلك فوراً بعد الطلب.'
-            ]
-          },
-          {
-            title: '2. الهواتف التي تدعم eSIM',
-            list: [
-              '<b>iPhone:</b> XS, XR, 11, 12, 13, 14, 15, 16 وجميع إصدارات Pro.',
-              '<b>Samsung:</b> سلسلة S20 إلى S25 و Z Flip / Fold.',
-              '<b>Google Pixel:</b> Pixel 4 والأحدث.',
-              '<b>Xiaomi / Honor:</b> Xiaomi 12T Pro, 13, 14, Honor Magic.'
-            ],
-            ussd: '🔍 للتحقق السريع: اطلب *#06# — إذا ظهر رقم EID فهاتفك يدعم eSIM!'
-          },
-          {
-            title: '3. طرق التفعيل',
-            list: [
-              '<b>عبر رمز QR:</b> الإعدادات ← الشبكة الخلوية ← إضافة eSIM وامسح الرمز.',
-              '<b>الإدخال اليدوي:</b> اختر إدخال التفاصيل يدوياً وألصق عنوان SM-DP+ ورمز التفعيل.',
-              '<b>مهم:</b> فعّل <b>تجوال البيانات (Data Roaming)</b> للشريحة عند الوصول.'
-            ]
-          }
-        ],
-        orderTitle: '🛒 تأكيد الطلب',
-        qtyLabel: 'كم شريحة eSIM تريد؟',
-        qtySub: 'اختر العدد المطلوب',
-        sarTotalLabel: '🇸🇦 بالريال السعودي (SAR):',
-        uzsTotalLabel: '🇺🇿 بالسوم الأوزبكي (UZS):',
-        origTotalLabel: '🇹🇷 السعر الأصلي (TRY):',
-        confirmBtn: 'إرسال الطلب عبر تيليجرام (@esim_sa) ←',
-        countryNames: { TR: '🇹🇷 شريحة eSIM تركيا', SA: '🇸🇦 شريحة eSIM السعودية' }
-      }
-    };
-
-    let currentLang = 'uz';
-    let currentCurrency = 'ORIGINAL';
-    let currentCountry = 'TR';
-    let selectedDayFilter = 'ALL';
-    let selectedPlan = null;
-    let orderQty = 1;
-
-    function convertPrice(amount, fromCurr, toCurr) {
-      if (toCurr === 'ORIGINAL' || fromCurr === toCurr) {
-        return { value: amount, code: fromCurr };
-      }
-      const inUSD = amount / ratesFromUSD[fromCurr];
-      const converted = inUSD * ratesFromUSD[toCurr];
-      return { value: converted, code: toCurr };
-    }
-
-    function formatPrice(val, code) {
-      if (code === 'UZS') {
-        const rounded = Math.round(val / 500) * 500;
-        return rounded.toLocaleString('ru-RU') + ' so‘m';
-      }
-      if (code === 'USD') {
-        return '$' + val.toFixed(2);
-      }
-      if (code === 'SAR') {
-        return (Number.isInteger(val) ? val : val.toFixed(2)) + ' SAR';
-      }
-      if (code === 'TRY') {
-        return (Number.isInteger(val) ? val : val.toFixed(1)) + ' TRY';
-      }
-      return val + ' ' + code;
-    }
-
-    function applyTranslations() {
-      const t = i18n[currentLang];
-      document.documentElement.lang = currentLang;
-      document.documentElement.dir = t.dir;
-
-      document.querySelectorAll('.lang-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.lang === currentLang);
-      });
-
-      document.getElementById('badgeFast').textContent = t.badgeFast;
-      document.getElementById('badgeTrust').textContent = t.badgeTrust;
-      document.getElementById('guideBtnTitle').textContent = t.guideBtnTitle;
-      document.getElementById('guideBtnSub').textContent = t.guideBtnSub;
-      document.getElementById('guideBtnArrow').textContent = t.guideBtnArrow;
-      document.getElementById('currLabel').textContent = t.currLabel;
-      document.getElementById('currOrigTop').textContent = t.currOrigTop;
-      document.getElementById('tabTR').textContent = t.tabTR;
-      document.getElementById('tabSA').textContent = t.tabSA;
-      document.getElementById('footnoteText').innerHTML = t.footnote;
-
-      document.getElementById('guideModalTitle').textContent = t.guideTitle;
-      document.getElementById('guideModalBody').innerHTML = t.guideBlocks.map(b => `
-        <div class="guide-block">
-          <h4>${b.title}</h4>
-          <ul>${b.list.map(item => `<li>${item}</li>`).join('')}</ul>
-          ${b.ussd ? `<div class="ussd-box">${b.ussd}</div>` : ''}
-        </div>
-      `).join('');
-
-      document.getElementById('orderModalTitle').textContent = t.orderTitle;
-      document.getElementById('qtyLabel').textContent = t.qtyLabel;
-      document.getElementById('qtySubLabel').textContent = t.qtySub;
-      document.getElementById('sarTotalLabel').textContent = t.sarTotalLabel;
-      document.getElementById('uzsTotalLabel').textContent = t.uzsTotalLabel;
-      document.getElementById('origTotalLabel').textContent = t.origTotalLabel;
-      document.getElementById('confirmOrderBtn').textContent = t.confirmBtn;
-    }
-
-    function setLang(lang) {
-      currentLang = lang;
-      applyTranslations();
-      renderFilters();
-      renderPlans();
-      if (selectedPlan) updateOrderModalUI();
-    }
-
-    function setCurrency(curr) {
-      currentCurrency = curr;
-      document.querySelectorAll('.curr-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.curr === curr);
-      });
-      renderPlans();
-      if (selectedPlan) updateOrderModalUI();
-    }
-
-    function renderFilters() {
-      const t = i18n[currentLang];
-      const list = plansData[currentCountry];
-      const uniqueDays = [...new Set(list.map(p => p.days))];
-      const container = document.getElementById('dayFilters');
-
-      let html = `<button class="filter-chip ${selectedDayFilter === 'ALL' ? 'active' : ''}" onclick="setDayFilter('ALL')">${t.allDays}</button>`;
-      uniqueDays.forEach(d => {
-        html += `<button class="filter-chip ${selectedDayFilter === d ? 'active' : ''}" onclick="setDayFilter(${d})">${t.dayFilter(d)}</button>`;
-      });
-      container.innerHTML = html;
-    }
-
-    function renderPlans() {
-      const t = i18n[currentLang];
-      const list = plansData[currentCountry].filter(p => selectedDayFilter === 'ALL' || p.days === selectedDayFilter);
-      const container = document.getElementById('plansContainer');
-
-      container.innerHTML = list.map(plan => {
-        const conv = convertPrice(plan.price, plan.currency, currentCurrency);
-        const priceStr = formatPrice(conv.value, conv.code);
-        const origStr = formatPrice(plan.price, plan.currency);
-        const showOrigSub = currentCurrency !== 'ORIGINAL' && conv.code !== plan.currency;
-
-        let bulkHtml = '';
-        if (plan.bulkPrice) {
-          const bulkConv = convertPrice(plan.bulkPrice, plan.currency, currentCurrency);
-          bulkHtml = `<div class="bulk-tag">🔥 ${t.bulkHint(formatPrice(bulkConv.value, bulkConv.code))}</div>`;
+    <script>
+        const tg = window.Telegram?.WebApp;
+        if (tg) {
+            tg.expand();
+            tg.ready();
         }
 
-        return `
-          <div class="card ${plan.hot ? 'highlight' : ''}">
-            <div class="card-left">
-              <div class="card-badges">
-                <span class="days-pill">${t.dayBadge(plan.days)}</span>
-                ${plan.hot ? `<span class="hot-pill">${t.popular}</span>` : ''}
-              </div>
-              <div class="data-amount">${plan.data}</div>
-              <div class="limit-desc">${t.notes[plan.noteKey]}</div>
-              ${bulkHtml}
-            </div>
-            <div class="card-right">
-              <div class="price-box">
-                <div class="price-main">${priceStr}</div>
-                ${showOrigSub ? `<div class="price-sub">(${origStr})</div>` : ''}
-              </div>
-              <button class="order-btn" onclick="openOrder('${plan.id}')">${t.orderBtn}</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
+        // Kurslar (1 USD ga nisbatan)
+        const rates = {
+            USD: 1,
+            SAR: 3.75,
+            AED: 3.67,
+            TRY: 35.5,
+            UZS: 12950,
+            KGS: 87.5
+        };
 
-    function setCountry(code) {
-      currentCountry = code;
-      selectedDayFilter = 'ALL';
-      document.getElementById('tabTR').classList.toggle('active', code === 'TR');
-      document.getElementById('tabSA').classList.toggle('active', code === 'SA');
-      renderFilters();
-      renderPlans();
-    }
+        // Barcha tariflar bazasi (Saudiya, Dubay, Turkiya va 3 tasi 1 da)
+        const plansData = {
+            saudi: [
+                { days: 1, total: "500 MB", type: "total", note: "Qisqa muddat", basePrice: 1.1, baseCurr: "SAR" },
+                { days: 1, total: "3 GB", type: "total", note: "Kunlik cheklovsiz", basePrice: 9, baseCurr: "SAR" },
+                { days: 1, total: "100 GB", type: "total", note: "Tezlik: 10 Mbit/s", basePrice: 18, baseCurr: "SAR" },
+                { days: 3, total: "3 GB", type: "daily", note: "Kunlik 1 GB", basePrice: 13, baseCurr: "SAR" },
+                { days: 3, total: "4.5 GB", type: "daily", note: "Kunlik 1.5 GB", basePrice: 15, baseCurr: "SAR" },
+                { days: 5, total: "5 GB", type: "total", note: "Kunlik cheklovsiz", basePrice: 20, baseCurr: "SAR" },
+                { days: 5, total: "7.5 GB", type: "daily", note: "Kunlik 1.5 GB", basePrice: 22, baseCurr: "SAR" },
+                { days: 5, total: "10 GB", type: "daily", note: "Kunlik 2 GB", basePrice: 31, baseCurr: "SAR" },
+                { days: 7, total: "5 GB", type: "total", note: "Kunlik cheklovsiz", basePrice: 21, baseCurr: "SAR" },
+                { days: 7, total: "10.5 GB", type: "daily", note: "Kunlik 1.5 GB", basePrice: 28, baseCurr: "SAR" },
+                { days: 7, total: "14 GB", type: "daily", note: "Kunlik 2 GB", basePrice: 42, baseCurr: "SAR" },
+                { days: 10, total: "15 GB", type: "daily", note: "Kunlik 1.5 GB", basePrice: 35, baseCurr: "SAR" },
+                { days: 10, total: "10 GB", type: "total", note: "Kunlik cheklovsiz", basePrice: 37, baseCurr: "SAR" },
+                { days: 15, total: "10 GB", type: "total", note: "Kunlik cheklovsiz", basePrice: 40, baseCurr: "SAR" },
+                { days: 15, total: "15 GB", type: "daily", note: "Kunlik 1 GB", basePrice: 46, baseCurr: "SAR" },
+                { days: 15, total: "22.5 GB", type: "daily", note: "Kunlik 1.5 GB", warn: "Tochka dostupsiz", basePrice: 46, baseCurr: "SAR" },
+                { days: 30, total: "45 GB", type: "daily", note: "Kunlik 1.5 GB", warn: "Tochka dostupsiz", basePrice: 72, baseCurr: "SAR" },
+                { days: 30, total: "30 GB", type: "daily", note: "Kunlik 1 GB", basePrice: 74, baseCurr: "SAR" },
+                { days: 30, total: "210 GB", type: "total", note: "Kunlik cheklovsiz • VIP", basePrice: 122, baseCurr: "SAR" }
+            ],
+            dubai: [
+                { days: 1, total: "500 MB", type: "total", note: "Qisqa muddat", basePrice: 1, baseCurr: "AED" },
+                { days: 1, total: "3 GB", type: "total", note: "Kunlik cheklovsiz", basePrice: 9, baseCurr: "AED" },
+                { days: 1, total: "100 GB", type: "total", note: "Tezlik: 10 Mbit/s", basePrice: 15, baseCurr: "AED" },
+                { days: 3, total: "3 GB", type: "daily", note: "Kunlik 1 GB", basePrice: 10, baseCurr: "AED" },
+                { days: 3, total: "5 GB", type: "total", note: "Kunlik cheklovsiz", basePrice: 18, baseCurr: "AED" },
+                { days: 3, total: "10 GB", type: "total", note: "Kunlik cheklovsiz", basePrice: 26, baseCurr: "AED" },
+                { days: 5, total: "5 GB", type: "total", note: "Kunlik cheklovsiz", basePrice: 20, baseCurr: "AED" },
+                { days: 5, total: "10 GB", type: "daily", note: "Kunlik 2 GB", basePrice: 26, baseCurr: "AED" },
+                { days: 5, total: "10 GB", type: "total", note: "Kunlik cheklovsiz", basePrice: 28, baseCurr: "AED" },
+                { days: 7, total: "5 GB", type: "total", note: "Kunlik cheklovsiz", basePrice: 19, baseCurr: "AED" },
+                { days: 7, total: "10 GB", type: "total", note: "Kunlik cheklovsiz", basePrice: 30, baseCurr: "AED" },
+                { days: 7, total: "14 GB", type: "daily", note: "Kunlik 2 GB", basePrice: 36, baseCurr: "AED" },
+                { days: 10, total: "5 GB", type: "total", note: "Kunlik cheklovsiz", basePrice: 20, baseCurr: "AED" },
+                { days: 10, total: "10 GB", type: "daily", note: "Kunlik 1 GB", basePrice: 28, baseCurr: "AED" },
+                { days: 10, total: "10 GB", type: "total", note: "Kunlik cheklovsiz", basePrice: 32, baseCurr: "AED" },
+                { days: 15, total: "5 GB", type: "total", note: "Kunlik cheklovsiz", basePrice: 21, baseCurr: "AED" },
+                { days: 15, total: "10 GB", type: "total", note: "Kunlik cheklovsiz", basePrice: 31, baseCurr: "AED" },
+                { days: 15, total: "15 GB", type: "daily", note: "Kunlik 1 GB", basePrice: 41, baseCurr: "AED" },
+                { days: 15, total: "30 GB", type: "daily", note: "Kunlik 2 GB", basePrice: 71, baseCurr: "AED" },
+                { days: 30, total: "20 GB", type: "total", note: "Kunlik cheklovsiz", basePrice: 64, baseCurr: "AED" },
+                { days: 30, total: "30 GB", type: "daily", note: "Kunlik 1 GB", basePrice: 76, baseCurr: "AED" },
+                { days: 30, total: "30 GB", type: "total", note: "Kunlik cheklovsiz", basePrice: 85, baseCurr: "AED" },
+                { days: 30, total: "50 GB", type: "total", note: "Kunlik cheklovsiz", basePrice: 135, baseCurr: "AED" }
+            ],
+            turkey: [
+                { days: 1, total: "3 GB", type: "total", note: "Kunlik cheklovsiz", basePrice: 60, baseCurr: "TRY" },
+                { days: 1, total: "100 GB", type: "total", note: "Tezlik: 10 Mbit/s", basePrice: 110, baseCurr: "TRY" },
+                { days: 3, total: "3 GB", type: "daily", note: "Kunlik 1 GB", basePrice: 85, baseCurr: "TRY" },
+                { days: 3, total: "5 GB", type: "total", note: "Kunlik cheklovsiz", basePrice: 115, baseCurr: "TRY" },
+                { days: 5, total: "5 GB", type: "total", note: "Kunlik cheklovsiz", basePrice: 130, baseCurr: "TRY" },
+                { days: 5, total: "10 GB", type: "daily", note: "Kunlik 2 GB", basePrice: 175, baseCurr: "TRY" },
+                { days: 7, total: "5 GB", type: "total", note: "Kunlik cheklovsiz", basePrice: 140, baseCurr: "TRY" },
+                { days: 7, total: "10 GB", type: "total", note: "Kunlik cheklovsiz", basePrice: 195, baseCurr: "TRY" },
+                { days: 7, total: "14 GB", type: "daily", note: "Kunlik 2 GB", basePrice: 230, baseCurr: "TRY" },
+                { days: 10, total: "10 GB", type: "total", note: "Kunlik cheklovsiz", basePrice: 215, baseCurr: "TRY" },
+                { days: 15, total: "10 GB", type: "total", note: "Kunlik cheklovsiz", basePrice: 230, baseCurr: "TRY" },
+                { days: 15, total: "20 GB", type: "total", note: "Kunlik cheklovsiz", basePrice: 360, baseCurr: "TRY" },
+                { days: 30, total: "20 GB", type: "total", note: "Kunlik cheklovsiz", basePrice: 390, baseCurr: "TRY" },
+                { days: 30, total: "30 GB", type: "total", note: "Kunlik cheklovsiz", basePrice: 510, baseCurr: "TRY" },
+                { days: 30, total: "50 GB", type: "total", note: "Kunlik cheklovsiz", basePrice: 780, baseCurr: "TRY" }
+            ],
+            combo: [
+                { days: 1, total: "3 GB", type: "total", note: "Kunlik cheklovsiz", basePrice: 3.5, baseCurr: "USD" },
+                { days: 1, total: "100 GB", type: "total", note: "Tezlik: 10 Mbit/s", basePrice: 6.5, baseCurr: "USD" },
+                { days: 3, total: "6 GB", type: "daily", note: "Kunlik 2 GB", basePrice: 7.5, baseCurr: "USD" },
+                { days: 3, total: "9 GB", type: "daily", note: "Kunlik 3 GB", basePrice: 10, baseCurr: "USD" },
+                { days: 5, total: "5 GB", type: "daily", note: "Kunlik 1 GB", basePrice: 7.5, baseCurr: "USD" },
+                { days: 5, total: "10 GB", type: "daily", note: "Kunlik 2 GB", basePrice: 12, baseCurr: "USD" },
+                { days: 5, total: "15 GB", type: "daily", note: "Kunlik 3 GB", basePrice: 15, baseCurr: "USD" },
+                { days: 7, total: "10 GB", type: "total", note: "Kunlik cheklovsiz", basePrice: 14, baseCurr: "USD" },
+                { days: 7, total: "14 GB", type: "daily", note: "Kunlik 2 GB", basePrice: 15.5, baseCurr: "USD" },
+                { days: 7, total: "21 GB", type: "daily", note: "Kunlik 3 GB", basePrice: 20, baseCurr: "USD" },
+                { days: 10, total: "10 GB", type: "daily", note: "Kunlik 1 GB", basePrice: 12.5, baseCurr: "USD" },
+                { days: 10, total: "10 GB", type: "total", note: "Kunlik cheklovsiz", basePrice: 14.5, baseCurr: "USD" },
+                { days: 10, total: "20 GB", type: "daily", note: "Kunlik 2 GB", basePrice: 21, baseCurr: "USD" },
+                { days: 10, total: "30 GB", type: "daily", note: "Kunlik 3 GB", basePrice: 28, baseCurr: "USD" },
+                { days: 15, total: "10 GB", type: "total", note: "Kunlik cheklovsiz", basePrice: 15, baseCurr: "USD" },
+                { days: 15, total: "15 GB", type: "daily", note: "Kunlik 1 GB", basePrice: 18, baseCurr: "USD" },
+                { days: 15, total: "30 GB", type: "daily", note: "Kunlik 2 GB", basePrice: 30, baseCurr: "USD" },
+                { days: 30, total: "10 GB", type: "total", note: "Kunlik cheklovsiz", basePrice: 16, baseCurr: "USD" },
+                { days: 30, total: "20 GB", type: "total", note: "Kunlik cheklovsiz", basePrice: 28, baseCurr: "USD" },
+                { days: 30, total: "30 GB", type: "daily", note: "Kunlik 1 GB", basePrice: 33, baseCurr: "USD" },
+                { days: 30, total: "30 GB", type: "total", note: "Kunlik cheklovsiz", basePrice: 40, baseCurr: "USD" },
+                { days: 30, total: "50 GB", type: "total", note: "Kunlik cheklovsiz", basePrice: 59, baseCurr: "USD" }
+            ]
+        };
 
-    function setDayFilter(day) {
-      selectedDayFilter = day;
-      renderFilters();
-      renderPlans();
-    }
+        const banners = {
+            saudi: "🇸🇦 <strong>Saudiya Arabistoni:</strong> Umra va safar uchun Makka hamda Madinada yuqori tezlikdagi internet. <em>Shuningdek, boshqa davlatlar uchun ham eSIM tariflarimiz mavjud!</em>",
+            dubai: "🇦🇪 <strong>Dubay (BAA):</strong> Sayohat va safar uchun yanada qulay va arzon paketlar.",
+            turkey: "🇹🇷 <strong>Turkiya:</strong> Istanbul, Antaliya va barcha shaharlarda yuqori tezlikdagi 5G/4.5G internet.",
+            combo: "🇦🇪🇸🇦🇶🇦 <strong>BAA + Saudiya + Qatar (Hammasi birda):</strong> Har bir davlatga kirganda alohida eSIM sotib olib o'tirmaysiz — bitta eSIM olasiz, uchala davlatdan biriga kirishingiz bilan avtomatik ishlaydi!",
+            other: "🌍 <strong>Boshqa davlatlar uchun ham bor:</strong> Misr, Yevropa, Osiyo, Qozog'iston, AQSh va boshqa yo'nalishlar uchun eng arzon paketlar."
+        };
 
-    function openGuide() {
-      document.getElementById('guideModal').classList.add('open');
-    }
+        let currentCurr = "SAR";
+        let currentCat = "saudi";
+        let currentDay = "all";
 
-    function openOrder(planId) {
-      selectedPlan = plansData[currentCountry].find(p => p.id === planId);
-      orderQty = 1;
-      updateOrderModalUI();
-      document.getElementById('orderModal').classList.add('open');
-    }
+        function formatPrice(basePrice, baseCurr, targetCurr) {
+            if (baseCurr === targetCurr) {
+                return `${basePrice} ${targetCurr}`;
+            }
+            const priceInUsd = basePrice / rates[baseCurr];
+            const converted = priceInUsd * rates[targetCurr];
 
-    function changeQty(delta) {
-      orderQty = Math.max(1, Math.min(50, orderQty + delta));
-      updateOrderModalUI();
-    }
+            if (targetCurr === "UZS") {
+                const rounded = Math.ceil(converted / 500) * 500;
+                return `${rounded.toLocaleString('uz-UZ')} so'm`;
+            }
+            if (targetCurr === "KGS") {
+                return `${Math.ceil(converted)} сом`;
+            }
+            if (targetCurr === "USD") {
+                return `$${converted.toFixed(1)}`;
+            }
+            return `${Math.ceil(converted)} ${targetCurr}`;
+        }
 
-    function getOrderTotals() {
-      const unitOrig = (selectedPlan.bulkPrice && orderQty >= selectedPlan.bulkMin)
-        ? selectedPlan.bulkPrice
-        : selectedPlan.price;
+        function render() {
+            document.getElementById("infoBanner").innerHTML = banners[currentCat];
+            const listEl = document.getElementById("plansList");
+            const filterRow = document.getElementById("dayFilters");
 
-      const totalOrig = unitOrig * orderQty;
-      const totalSar = convertPrice(totalOrig, selectedPlan.currency, 'SAR').value;
-      const totalUzs = convertPrice(totalOrig, selectedPlan.currency, 'UZS').value;
+            if (currentCat === "other") {
+                filterRow.style.display = "none";
+                listEl.innerHTML = `
+                    <div class="other-box">
+                        <h3>🌍 Boshqa davlatga ketyapsizmi?</h3>
+                        <p>Misr, Yevropa, Qozog'iston, Tailand, Malayziya, AQSh va boshqa davlatlar uchun ham arzon eSIM tariflarimiz bor. Qaysi davlat kerakligini yozing — 2 daqiqada tayyorlab beramiz.</p>
+                        <a href="https://t.me/esim_Sa?text=Assalomu%20alaykum!%20Boshqa%20davlat%20uchun%20eSIM%20narxlarini%20bilmoqchi%20edim." target="_blank" class="contact-btn">
+                            📩 Admindan so'rash (@esim_Sa)
+                        </a>
+                    </div>
+                `;
+                return;
+            }
 
-      return {
-        origFormatted: formatPrice(totalOrig, selectedPlan.currency),
-        sarFormatted: formatPrice(totalSar, 'SAR'),
-        uzsFormatted: formatPrice(totalUzs, 'UZS')
-      };
-    }
+            filterRow.style.display = "flex";
+            const items = plansData[currentCat].filter(p => currentDay === "all" || p.days == currentDay);
 
-    function updateOrderModalUI() {
-      if (!selectedPlan) return;
-      const t = i18n[currentLang];
-      const totals = getOrderTotals();
+            listEl.innerHTML = items.map(plan => {
+                const priceStr = formatPrice(plan.basePrice, plan.baseCurr, currentCurr);
+                const badgeClass = plan.type === "daily" ? "badge-daily" : "badge-total";
+                const warnHtml = plan.warn ? `<span class="badge badge-warn">⚠️ ${plan.warn}</span>` : "";
 
-      document.getElementById('orderCountryLabel').textContent = t.countryNames[currentCountry];
-      document.getElementById('orderPlanTitle').textContent = `${selectedPlan.days} ${t.dayFilter(selectedPlan.days).replace(/^\d+\s*/, '')} — ${selectedPlan.data}`;
-      document.getElementById('orderPlanNote').textContent = t.notes[selectedPlan.noteKey];
-      document.getElementById('qtyValue').textContent = orderQty;
+                return `
+                    <div class="plan-card">
+                        <div class="plan-left">
+                            <div class="plan-title">
+                                ${plan.total}
+                                <span class="plan-days">${plan.days} kun</span>
+                            </div>
+                            <div class="badges">
+                                <span class="badge ${badgeClass}">${plan.note}</span>
+                                ${warnHtml}
+                            </div>
+                        </div>
+                        <div class="plan-right">
+                            <div class="plan-price">${priceStr}</div>
+                            <button class="buy-btn" onclick="orderPlan('${currentCat}', '${plan.days} kun', '${plan.total}', '${plan.note}', '${priceStr}')">
+                                Tanlash
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
 
-      document.getElementById('totalSarDisplay').textContent = totals.sarFormatted;
-      document.getElementById('totalUzsDisplay').textContent = totals.uzsFormatted;
+        function orderPlan(cat, days, total, note, price) {
+            const catNames = {
+                saudi: "🇸🇦 Saudiya Arabistoni",
+                dubai: "🇦🇪 Dubay (BAA)",
+                turkey: "🇹🇷 Turkiya",
+                combo: "🇦🇪🇸🇦🇶🇦 BAA + Saudiya + Qatar (3 tasi 1 da)"
+            };
+            const text = `Assalomu alaykum! eSIM buyurtma bermoqchi edim:\n\n📍 Yo'nalish: ${catNames[cat]}\n📦 Tarif: ${total} (${days})\nℹ️ Turi: ${note}\n💰 Narxi: ${price}`;
+            const url = `https://t.me/esim_Sa?text=${encodeURIComponent(text)}`;
+            if (tg) {
+                tg.openTelegramLink(url);
+            } else {
+                window.open(url, "_blank");
+            }
+        }
 
-      const extraRow = document.getElementById('origExtraRow');
-      if (selectedPlan.currency === 'TRY') {
-        extraRow.style.display = 'flex';
-        document.getElementById('totalOrigDisplay').textContent = totals.origFormatted;
-      } else {
-        extraRow.style.display = 'none';
-      }
-    }
+        // Event Listeners
+        document.querySelectorAll(".curr-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".curr-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                currentCurr = btn.dataset.curr;
+                render();
+            });
+        });
 
-    function submitOrder() {
-      if (!selectedPlan) return;
-      const totals = getOrderTotals();
-      const countryText = currentCountry === 'TR' ? '🇹🇷 Turkiya' : '🇸🇦 Saudiya';
+        document.querySelectorAll(".country-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".country-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                currentCat = btn.dataset.cat;
+                if (currentCat === "saudi") setCurrency("SAR");
+                if (currentCat === "dubai") setCurrency("AED");
+                if (currentCat === "turkey") setCurrency("TRY");
+                if (currentCat === "combo") setCurrency("USD");
+                render();
+            });
+        });
 
-      let msg = `Assalomu alaykum! eSIM buyurtma bermoqchiman:\n\n`;
-      msg += `📍 Davlat: ${countryText}\n`;
-      msg += `📦 Tarif: ${selectedPlan.days} kun — ${selectedPlan.data}\n`;
-      msg += `ℹ️ Izoh: ${i18n.uz.notes[selectedPlan.noteKey]}\n`;
-      msg += `🔢 Soni: ${orderQty} dona\n`;
-      msg += `💰 Narxi:\n`;
-      msg += `   • ${totals.sarFormatted}\n`;
-      msg += `   • ${totals.uzsFormatted}\n`;
-      if (selectedPlan.currency === 'TRY') {
-        msg += `   • (${totals.origFormatted})\n`;
-      }
+        document.querySelectorAll(".day-chip").forEach(chip => {
+            chip.addEventListener("click", () => {
+                document.querySelectorAll(".day-chip").forEach(c => c.classList.remove("active"));
+                chip.classList.add("active");
+                currentDay = chip.dataset.day;
+                render();
+            });
+        });
 
-      const url = `https://t.me/esim_sa?text=${encodeURIComponent(msg)}`;
-      if (tg && tg.openTelegramLink) {
-        tg.openTelegramLink(url);
-      } else {
-        window.open(url, '_blank');
-      }
-    }
+        function setCurrency(curr) {
+            currentCurr = curr;
+            document.querySelectorAll(".curr-btn").forEach(b => {
+                b.classList.toggle("active", b.dataset.curr === curr);
+            });
+        }
 
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-    }
-
-    function closeModalOnBackdrop(e, id) {
-      if (e.target.id === id) closeModal(id);
-    }
-
-    // Initialize
-    applyTranslations();
-    renderFilters();
-    renderPlans();
-    fetchLiveRates();
-  </script>
+        render();
+    </script>
 </body>
 </html>
