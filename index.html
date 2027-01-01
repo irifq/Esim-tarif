@@ -808,6 +808,7 @@
                 dayFilterSuffix: "kun",
                 buyBtn: "🛒 Buyurtma berish",
                 dailyNote: (gb) => `🔵 Har kuni ${gb} yuqori tezlikdagi internet`,
+                dailySpeedNote: (gb) => `🔵 Har kuni ${gb} (Tezlik: 10 Mbit/s)`,
                 totalNote: "🟢 Kunlik cheklov yo'q — jami trafikni xohlagancha ishlatasiz",
                 speedNote: "⚡ Tezlik: 10 Mbit/s (kunlik limit yo'q, bemalol yetadi)",
                 shortNote: "🔹 1 kunlik qisqa muddatli paket",
@@ -895,6 +896,7 @@
                 dayFilterSuffix: "дн.",
                 buyBtn: "🛒 Заказать",
                 dailyNote: (gb) => `🔵 Ежедневно по ${gb} на высокой скорости`,
+                dailySpeedNote: (gb) => `🔵 Ежедневно по ${gb} (Скорость: 10 Мбит/с)`,
                 totalNote: "🟢 Без суточного лимита (весь трафик сразу)",
                 speedNote: "⚡ Скорость: 10 Мбит/с (без суточного лимита)",
                 shortNote: "🔹 Короткий пакет на 1 день",
@@ -982,6 +984,7 @@
                 dayFilterSuffix: "days",
                 buyBtn: "🛒 Order Now",
                 dailyNote: (gb) => `🔵 ${gb} high-speed data every day`,
+                dailySpeedNote: (gb) => `🔵 ${gb} daily (Speed: 10 Mbps)`,
                 totalNote: "🟢 No daily cap (use total data anytime)",
                 speedNote: "⚡ Speed: 10 Mbps (no daily limit)",
                 shortNote: "🔹 Short 1-day trip plan",
@@ -1069,6 +1072,7 @@
                 dayFilterSuffix: "أيام",
                 buyBtn: "🛒 اطلب الآن",
                 dailyNote: (gb) => `🔵 ${gb} يومياً بسرعة عالية`,
+                dailySpeedNote: (gb) => `🔵 ${gb} يومياً (السرعة: 10 ميجابت/ث)`,
                 totalNote: "🟢 بدون حد يومي (استخدم الرصيد بحرية)",
                 speedNote: "⚡ السرعة: 10 ميجابت/ث (بدون حد يومي)",
                 shortNote: "🔹 باقة قصيرة ليوم واحد",
@@ -1181,21 +1185,32 @@
                 { days: 30, total: "50 GB", type: "total", basePrice: 135, baseCurr: "AED" }
             ],
             turkey: [
-                { days: 1, total: "3 GB", type: "total", basePrice: 60, baseCurr: "TRY" },
-                { days: 1, total: "100 GB", type: "speed", basePrice: 110, baseCurr: "TRY" },
-                { days: 3, total: "3 GB", type: "daily", dailyGb: "1 GB", basePrice: 85, baseCurr: "TRY" },
-                { days: 3, total: "5 GB", type: "total", basePrice: 115, baseCurr: "TRY" },
-                { days: 5, total: "5 GB", type: "total", basePrice: 130, baseCurr: "TRY" },
-                { days: 5, total: "10 GB", type: "daily", dailyGb: "2 GB", basePrice: 175, baseCurr: "TRY" },
-                { days: 7, total: "5 GB", type: "total", basePrice: 140, baseCurr: "TRY" },
-                { days: 7, total: "10 GB", type: "total", basePrice: 195, baseCurr: "TRY" },
-                { days: 7, total: "14 GB", type: "daily", dailyGb: "2 GB", basePrice: 230, baseCurr: "TRY" },
-                { days: 10, total: "10 GB", type: "total", basePrice: 215, baseCurr: "TRY" },
-                { days: 15, total: "10 GB", type: "total", basePrice: 230, baseCurr: "TRY" },
-                { days: 15, total: "20 GB", type: "total", basePrice: 360, baseCurr: "TRY" },
-                { days: 30, total: "20 GB", type: "total", basePrice: 390, baseCurr: "TRY" },
-                { days: 30, total: "30 GB", type: "total", basePrice: 510, baseCurr: "TRY" },
-                { days: 30, total: "50 GB", type: "total", basePrice: 780, baseCurr: "TRY" }
+                { days: 1, total: "500 MB", type: "short", basePrice: 15, baseCurr: "TRY" },
+                { days: 1, total: "100 GB", type: "speed", basePrice: 85, baseCurr: "TRY" },
+                { days: 3, total: "10 GB", type: "total", basePrice: 110, baseCurr: "TRY" },
+                { days: 3, total: "15 GB", type: "daily", dailyGb: "5 GB", basePrice: 160, baseCurr: "TRY" },
+                { days: 3, total: "300 GB", type: "daily_speed", dailyGb: "100 GB", basePrice: 170, baseCurr: "TRY" },
+                { days: 5, total: "10 GB", type: "total", basePrice: 120, baseCurr: "TRY" },
+                { days: 5, total: "20 GB", type: "total", basePrice: 205, baseCurr: "TRY" },
+                { days: 7, total: "10 GB", type: "total", basePrice: 130, baseCurr: "TRY" },
+                { days: 7, total: "20 GB", type: "total", basePrice: 210, baseCurr: "TRY" },
+                { days: 7, total: "30 GB", type: "total", basePrice: 280, baseCurr: "TRY" },
+                { days: 10, total: "10 GB", type: "total", basePrice: 150, baseCurr: "TRY" },
+                { days: 10, total: "20 GB", type: "total", basePrice: 225, baseCurr: "TRY" },
+                { days: 10, total: "30 GB", type: "daily", dailyGb: "3 GB", basePrice: 280, baseCurr: "TRY" },
+                { days: 14, total: "14 GB", type: "daily", dailyGb: "1 GB", basePrice: 200, baseCurr: "TRY" },
+                { days: 14, total: "28 GB", type: "daily", dailyGb: "2 GB", basePrice: 280, baseCurr: "TRY" },
+                { days: 15, total: "10 GB", type: "total", basePrice: 180, baseCurr: "TRY" },
+                { days: 15, total: "20 GB", type: "total", basePrice: 280, baseCurr: "TRY" },
+                { days: 15, total: "30 GB", type: "total", basePrice: 340, baseCurr: "TRY" },
+                { days: 20, total: "50 GB", type: "total", basePrice: 570, baseCurr: "TRY" },
+                { days: 30, total: "30 GB", type: "daily", dailyGb: "1 GB", basePrice: 370, baseCurr: "TRY" },
+                { days: 30, total: "60 GB", type: "daily", dailyGb: "2 GB", basePrice: 550, baseCurr: "TRY" },
+                { days: 30, total: "90 GB", type: "daily", dailyGb: "3 GB", basePrice: 760, baseCurr: "TRY" },
+                { days: 30, total: "10 GB", type: "total", basePrice: 200, baseCurr: "TRY" },
+                { days: 30, total: "20 GB", type: "total", basePrice: 300, baseCurr: "TRY" },
+                { days: 30, total: "30 GB", type: "total", basePrice: 400, baseCurr: "TRY" },
+                { days: 30, total: "50 GB", type: "total", basePrice: 680, baseCurr: "TRY" }
             ],
             combo: [
                 { days: 1, total: "3 GB", type: "total", basePrice: 3.5, baseCurr: "USD" },
@@ -1274,6 +1289,7 @@
 
         function getNoteText(plan, t) {
             if (plan.type === "daily") return t.dailyNote(plan.dailyGb);
+            if (plan.type === "daily_speed") return t.dailySpeedNote(plan.dailyGb);
             if (plan.type === "speed") return t.speedNote;
             if (plan.type === "short") return t.shortNote;
             return t.totalNote;
@@ -1307,7 +1323,7 @@
             document.getElementById("infoBanner").innerHTML = t.banners[currentCat];
 
             // Day Filters
-            const daysList = ["all", "1", "3", "5", "7", "10", "15", "30"];
+            const daysList = ["all", "1", "3", "5", "7", "10", "14", "15", "20", "30"];
             const daysBar = document.getElementById("daysBar");
             const daysLabel = document.getElementById("daysSectionLabel");
             if (currentCat === "other") {
@@ -1346,7 +1362,7 @@
                 listEl.innerHTML = items.map((plan, idx) => {
                     const cells = getThreeCurrencies(plan, 1);
                     const noteStr = getNoteText(plan, t);
-                    const pillClass = plan.type === "daily" ? "ip-daily" : "ip-total";
+                    const pillClass = (plan.type === "daily" || plan.type === "daily_speed") ? "ip-daily" : "ip-total";
                     const unlimited384Html = plan.unlimited384 ? `<div class="info-pill ip-unlimited">${t.unlimited384}</div>` : "";
                     const warnHtml = plan.noHotspot ? `<div class="info-pill ip-warn">${t.noHotspot}</div>` : "";
 
@@ -1479,6 +1495,7 @@
 
         function selectCat(cat) {
             currentCat = cat;
+            currentDay = "all";
             if (cat === "saudi") setCurr("SAR");
             if (cat === "dubai") setCurr("AED");
             if (cat === "turkey") setCurr("TRY");
